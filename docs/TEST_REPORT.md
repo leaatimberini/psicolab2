@@ -8,10 +8,10 @@ Pruebas locales del 13 y 14 de diciembre de 2026 en Windows con Node.js 24.14.0 
 |---|---|
 | `npm run lint` | ESLint sin hallazgos |
 | `npm run typecheck` | TypeScript estricto sin errores |
-| `npm run test` | 29 pruebas aprobadas en Vitest |
+| `npm run test` | 32 pruebas aprobadas en Vitest |
 | `npm run coverage:content` | 165 filas de contenido y 916 consignas |
 | `npm run build` | Next.js 16.5.1 compiló la portada y nueve accesos directos. El worker incluyó 100 recursos en la compilación medida |
-| `npm run test:e2e` | 33 pruebas aprobadas, once por motor, en 1,5 minutos |
+| `npm run test:e2e` | 39 pruebas aprobadas, trece por motor, en 1,2 minutos |
 | `npm audit` | 0 vulnerabilidades notificadas en esta ejecución |
 
 Se verificaron lecturas, marcadores, búsqueda con teclado, tarjetas, refuerzo, navegación narrativa, tabla y juegos, reloj y estado de exámenes guardados, entrega y rúbrica, temas visuales, concentración, importación válida e inválida y restablecimiento. Las pruebas de recarga sin conexión partieron de una instalación completa y recorrieron material diferido en cada motor. Se verificó el acceso directo a las nueve secciones y el regreso al inicio. En la producción inicial del 14 de diciembre, la portada y las ocho secciones dieron HTTP 200. Se verificaron una lección, un simulacro recuperado sin conexión y una tarjeta en Chromium a 390 píxeles. Se detectó que la estructura interna de Vercel omitía las rutas directas del inventario del worker. Se corrigió con una lista compartida entre las rutas estáticas y el empaquetado, y se volvió a probar la apertura directa de las ocho secciones sin conexión en los tres motores locales.
@@ -21,6 +21,12 @@ El [informe de componentes](QA_INTERACCIONES.md) detalla los recorridos aislados
 Los anchos de ventana fueron 320, 360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440 y 1920 píxeles CSS. Se comprobó el ancho del documento en doce vistas por tamaño en Chromium, Firefox y WebKit. Se inspeccionaron capturas del inicio, la lección, la historieta del señalamiento, el mapa y el tutor. Se ejecutó axe en Chromium en trece vistas con reglas WCAG 2 A, AA, 2.1 AA y 2.2 AA, además de controles de teclado en Firefox y WebKit. Los controles automáticos no certifican conformidad integral.
 
 Se corrigieron el contraste del enlace principal de la lección, la compilación dinámica del validador bloqueada en Firefox y el cambio de altura al entrar directamente a una sección. La prueba sin conexión se sincroniza con el aviso de inicio completo. La navegación con teclado contempla que WebKit puede enfocar primero un botón. Al revalidar un recurso en caché Firefox puede reportar 304. Se valida también que la pantalla sea interactiva.
+
+## Simulacro oral
+
+Se probaron las 24 rúbricas con los modelos previstos, los modelos de otras consignas, las respuestas vacías, el texto de las preguntas, los errores del catálogo y la antigua confirmación de voz. Se comprobó el puntaje de un examen mixto y se incluyeron ensayos de paráfrasis e inversión de conceptos.
+
+En Chromium y Firefox se inyectó una señal de voz sintética en un flujo de audio. Se usaron el grabador y el reconocedor reales. Se comprobó la separación por pregunta, el cierre del micrófono, la edición, la segunda transcripción sin conexión y el descarte del audio al recargar. También se probó Chromium con un dispositivo de captura simulado por el navegador. La compilación de WebKit para Windows no disponía de MediaRecorder. Allí se comprobó la alternativa escrita. En los tres motores se probaron los resultados y la recuperación del texto. No se utilizó el micrófono personal ni se midió la tasa de errores con voces de estudiantes.
 
 ## Videoclases y audios
 

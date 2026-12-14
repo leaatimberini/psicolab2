@@ -18,7 +18,20 @@ const config: NextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' },
+        ],
+      },
+      // El worker de Vosk usa enlaces de Emscripten generados en ejecución.
+      // La excepción queda limitada a ese recurso y a conexiones del mismo origen.
+      {
+        source: '/voz/vosk-0.0.8.js',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value:
+              "default-src 'none'; script-src 'unsafe-eval'; connect-src 'self'; frame-ancestors 'none'",
+          },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
         ],
       },
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache, must-revalidate' }] },

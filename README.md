@@ -11,7 +11,7 @@ Elegí **Empezar a estudiar** para recorrer una ficha con seis niveles o entrá 
 - Ocho módulos, 165 conceptos, dos ejemplos por ficha y una situación adicional de transferencia.
 - Ocho [videoclases y audios](docs/MULTIMEDIA.md) con 40 escenas, subtítulos, pausas para pensar y un desafío por módulo. Las 165 fichas incluyen narración de la explicación y del ejemplo.
 - Seis historias, ocho simulaciones y la tabla interactiva de mecanicismo y organicismo. Hay once juegos, incluidos los tres modos compartidos con el banco de preguntas.
-- 916 consignas en siete tipos, 165 flashcards y diez modelos configurables del parcial completo. Las actividades abiertas se revisan con modelos y autoevaluación.
+- 916 consignas en siete tipos, 165 flashcards y diez modelos configurables del parcial completo. El [simulacro oral](docs/ORAL.md) ofrece grabación temporal, transcripción local editable y revisión automática de tres ideas por consigna. Las demás preguntas abiertas se revisan con modelos y autoevaluación.
 - Tutor de consulta local, mapa, biblioteca imprimible, planificador, favoritos, temas de lectura y progreso en el navegador.
 
 ## Ejecución local

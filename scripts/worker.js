@@ -66,6 +66,13 @@ e.respondWith((async()=>{
 const c=await caches.open(version)
 const item=await c.match(e.request,{ignoreSearch:true,ignoreVary:true})
 if(item)return item
+if(u.pathname==='/voz/vosk-0.0.8.js'){
+  try{
+    const worker=await fetch(e.request)
+    if(worker.ok)await c.put(e.request,worker.clone()).catch(()=>{})
+    return worker
+  }catch{return Response.error()}
+}
 try{return await fetch(e.request)}catch{return e.request.mode==='navigate'?await c.match('/offline.html'):Response.error()}
 })())
 })

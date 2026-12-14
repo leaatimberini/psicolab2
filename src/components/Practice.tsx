@@ -24,7 +24,7 @@ import {
   levelNames,
 } from './common'
 import { attempt, due, recommend, record, mastery } from '@/lib/learning'
-import { bank, pick, types, lookup, type Kind, type Item } from '@/lib/bank'
+import { bank, pick, types, lookup, correct, type Kind, type Item } from '@/lib/bank'
 import { byId, topic, modules, concepts, shuffle } from '@/content/catalog'
 import { Question } from './Question'
 import Games from './Games'
@@ -207,7 +207,7 @@ function Session({ mode, arg }: { mode: string; arg: string }) {
         p.exam.ids
           .filter((id) => {
             const item = lookup.get(id)!
-            return item.options.length ? p.exam!.answers[id] !== item.correct : !p.exam!.grades[id]
+            return !correct(p.exam!, item)
           })
           .map((id) => lookup.get(id)!.c.id),
       )

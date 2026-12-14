@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { OralInput, OralReport, Recording, type OralControls } from './Oral'
+import { checkOral, responseText } from '@/lib/oral'
 import { useApp, levelNames, Info } from './common'
 import { record, attempt } from '@/lib/learning'
 import { applied, type Item, types } from '@/lib/bank'
@@ -23,13 +25,17 @@ export function Answers({
   options,
   select,
   locked = false,
+  voice,
 }: {
   q: Item
   answer: string
   options: string[]
   select: (v: string) => void
   locked?: boolean
+  voice?: OralControls
 }) {
+  if (q.kind === 'oral' && voice)
+    return locked ? null : <OralInput key={q.id} {...voice} answer={answer} select={select} />
   return options.length ? (
     <div className="stack options">
       {options.map((v, i) => (
@@ -60,17 +66,8 @@ export function Answers({
         value={answer}
         aria-label="Tu respuesta"
         onChange={(e) => select(e.target.value)}
-        placeholder={
-          q.kind === 'oral'
-            ? 'Respondé en voz alta o anotá tus ideas'
-            : 'Desarrollá tu respuesta y justificá con un ejemplo'
-        }
+        placeholder="Desarrollá tu respuesta y justificá con un ejemplo"
       />
-      {q.kind === 'oral' && !locked && (
-        <button className="btn secondary" onClick={() => select('Respondí en voz alta')}>
-          Respondí en voz alta
-        </button>
-      )}
     </div>
   )
 }
@@ -79,31 +76,41 @@ export function Review({
   answer,
   ok,
   assess,
+  audio,
 }: {
   q: Item
   answer: string
   ok?: boolean
   assess?: (value: boolean) => void
+  audio?: Blob
 }) {
   const open = !q.options.length
+  const oral = q.kind === 'oral'
   return (
     <div className="stack review">
       <div className={'feedback' + (ok === false ? ' wrong' : '')} role="status">
         <h3>
           {ok === undefined
             ? 'Compará con el modelo'
-            : ok
-              ? '¡Bien hecho!'
-              : 'Este concepto necesita práctica'}
+            : oral
+              ? ok
+                ? 'Objetivo alcanzado según la rúbrica'
+                : 'Respuesta para reforzar'
+              : ok
+                ? '¡Bien hecho!'
+                : 'Este concepto necesita práctica'}
         </h3>
         <p>
-          <b>Tu respuesta</b> · {answer || 'Sin responder'}
+          <b>Tu respuesta</b> · {(oral ? responseText(answer).trim() : answer) || 'Sin responder'}
         </p>
+        {audio && <Recording audio={audio} />}
         <p>
           <b>{open ? 'Modelo orientativo' : 'Respuesta correcta'}</b> · {q.correct}
         </p>
       </div>
-      {open ? (
+      {oral ? (
+        <OralReport q={q} answer={answer} />
+      ) : open ? (
         <Info>
           <h3>Rúbrica de autoevaluación</h3>
           <p>1. ¿Ubicaste {q.c.term} y su marco teórico sin confundir autores?</p>
@@ -127,7 +134,7 @@ export function Review({
           ))}
         </>
       )}
-      {assess && (
+      {assess && !oral && (
         <div className="row">
           <button className="btn secondary" onClick={() => assess(false)}>
             Necesito reforzar
@@ -177,6 +184,8 @@ export function Question({ q, next }: { q: Item; next?: (ok: boolean) => void })
     [show, reveal] = useState(false),
     [ok, mark] = useState<boolean>(),
     [conf, set] = useState(2)
+  const [audio, storeAudio] = useState<Blob>()
+  const [busy, onBusy] = useState(false)
   function score(good: boolean) {
     mark(good)
     save((p) => record(p, attempt(q.c, good, q.id, q.level, conf, applied(q))))
@@ -184,7 +193,14 @@ export function Question({ q, next }: { q: Item; next?: (ok: boolean) => void })
   return (
     <div className="stack">
       <Prompt q={q} />
-      <Answers q={q} options={q.options} select={choose} answer={answer} locked={show} />
+      <Answers
+        q={q}
+        options={q.options}
+        select={choose}
+        answer={answer}
+        locked={show}
+        voice={{ audio, storeAudio, onBusy }}
+      />
       {!show ? (
         <>
           <label>
@@ -198,17 +214,28 @@ export function Question({ q, next }: { q: Item; next?: (ok: boolean) => void })
           </label>
           <button
             className="btn"
-            disabled={!answer.trim()}
+            disabled={busy || !answer.trim()}
             onClick={() => {
               reveal(true)
-              if (q.options.length) score(answer === q.correct)
+              if (q.kind === 'oral') score(checkOral(q.c.id, answer).ok)
+              else if (q.options.length) score(answer === q.correct)
             }}
           >
-            {q.options.length ? 'Comprobar' : 'Ver respuesta modelo'}
+            {q.kind === 'oral'
+              ? 'Verificar respuesta'
+              : q.options.length
+                ? 'Comprobar'
+                : 'Ver respuesta modelo'}
           </button>
         </>
       ) : (
-        <Review q={q} answer={answer} ok={ok} assess={ok === undefined ? score : undefined} />
+        <Review
+          q={q}
+          audio={audio}
+          answer={answer}
+          ok={ok}
+          assess={ok === undefined ? score : undefined}
+        />
       )}
       {ok !== undefined && next && (
         <button className="btn" onClick={() => next(ok)}>

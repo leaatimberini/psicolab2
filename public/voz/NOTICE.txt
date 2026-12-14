@@ -1,0 +1,13 @@
+Reconocimiento de voz en español de PsicoLab II
+
+Vosk Browser 0.0.8, Ciaran O'Reilly · Apache License 2.0
+https://github.com/ccoreilly/vosk-browser
+Se distribuye únicamente el worker de la biblioteca, extraído de su envoltorio Base64.
+Incluye Vosk API de Alpha Cephei y sus componentes WebAssembly.
+https://github.com/alphacep/vosk-api
+
+vosk-model-small-es-0.42 · Copyright 2022-2050 AC Technologies LLC
+https://alphacephei.com/vosk/models · Apache License 2.0
+Se reempaquetó el modelo español en tar.gz sin modificar sus parámetros.
+
+La licencia se incluye en LICENSE.txt.

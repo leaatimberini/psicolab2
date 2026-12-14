@@ -23,6 +23,7 @@ import {
   type Item,
 } from '@/lib/bank'
 import { type Exam as Run, attempt, record, toggle } from '@/lib/learning'
+import { responseText } from '@/lib/oral'
 import { models } from '@/content/models'
 import { Answers, Prompt, Review } from './Question'
 import { useApp, Head, Bar, Info, levelNames, LevelSelect, TopicSelect } from './common'
@@ -31,7 +32,7 @@ const modes = [
   ['autor', 'Por autor', 'Un módulo a elección', BookOpen],
   ['integrador', 'Integrador', 'Relaciones entre autores y perspectivas', Network],
   ['desarrollo', 'Desarrollo', 'Respuestas escritas con rúbrica', NotebookPen],
-  ['oral', 'Simulacro oral', 'Contestá en voz alta, sin grabación', Mic],
+  ['oral', 'Simulacro oral', 'Grabá, transcribí y verificá tu respuesta', Mic],
   ['completo', 'Parcial completo', '10 modelos y configuración personalizada', SlidersHorizontal],
 ] as const
 function Setup({
@@ -216,10 +217,25 @@ function Setup({
           />
         </label>
       </div>
+      {kinds.includes('oral') && (
+        <Info>
+          <strong>¿Cómo se corrige el oral?</strong>
+          <p>
+            Grabá y transcribí tu respuesta o escribila. Antes de entregar, revisá el texto. Se
+            compara con tres ideas clave por pregunta y se señalan posibles contradicciones. La
+            corrección es orientativa y puede equivocarse.
+          </p>
+          <p>
+            La app guarda el texto en este navegador. El audio es temporal y no se envía a ningún
+            servidor.
+          </p>
+        </Info>
+      )}
       <small>
-        {pool.length} preguntas disponibles. Las modalidades abiertas requieren autoevaluación
-        después de entregar. Cada consigna tiene el mismo peso. La nota es proporcional a tus
-        aciertos.
+        {pool.length} preguntas disponibles.{' '}
+        {kinds.some((k) => !['oral', 'mc', 'vf'].includes(k)) &&
+          'Las preguntas abiertas escritas requieren autoevaluación después de entregar. '}
+        Cada consigna tiene el mismo peso. La nota es proporcional a tus aciertos.
       </small>
       {(pool.length < count || !pool.length) && (
         <Info>
@@ -235,7 +251,17 @@ function Setup({
     </form>
   )
 }
-function Test({ e }: { e: Run }) {
+type Tracks = Record<string, Blob | undefined>
+function Test({
+  e,
+  recordings,
+  store,
+}: {
+  e: Run
+  recordings: Tracks
+  store: (id: string, blob?: Blob) => void
+}) {
+  const [busy, onBusy] = useState(false)
   const { save } = useApp()
   const [ask, confirmEnd] = useState(false),
     [now, tick] = useState(Date.now)
@@ -264,7 +290,10 @@ function Test({ e }: { e: Run }) {
         p.exam && !p.exam.delivered ? { ...p, exam: { ...p.exam, delivered: true } } : p,
       )
   }, [e.end, left, save])
-  const answered = e.ids.filter((id) => e.answers[id]?.trim()).length
+  const hasText = (id: string) =>
+    id.startsWith('oral-') ? responseText(e.answers[id]).trim() : e.answers[id]?.trim()
+  const answered = e.ids.filter(hasText).length
+  const untranscribed = e.ids.filter((id) => recordings[id] && !hasText(id)).length
   return (
     <div className="two exam">
       <section className="panel stack">
@@ -282,12 +311,14 @@ function Test({ e }: { e: Run }) {
         <Prompt q={q} />
         <Answers
           q={q}
-          answer={e.answers[q.id] || ''}
+          answer={q.kind === 'oral' ? responseText(e.answers[q.id]) : e.answers[q.id] || ''}
+          voice={{ audio: recordings[q.id], storeAudio: (blob) => store(q.id, blob), onBusy }}
           options={e.options[q.id]}
           select={(answer) => change({ answers: { ...e.answers, [q.id]: answer } })}
         />
         <button
           className="btn secondary"
+          disabled={busy}
           aria-pressed={e.marked.includes(q.id)}
           onClick={() => change({ marked: toggle(e.marked, q.id) })}
         >
@@ -297,7 +328,7 @@ function Test({ e }: { e: Run }) {
         <div className="row between">
           <button
             className="btn secondary"
-            disabled={e.current === 0}
+            disabled={busy || e.current === 0}
             onClick={() => jump(e.current - 1)}
           >
             Anterior
@@ -305,6 +336,7 @@ function Test({ e }: { e: Run }) {
           {e.current === e.ids.length - 1 ? (
             <button
               className="btn"
+              disabled={busy}
               onClick={() => {
                 confirmEnd(true)
                 requestAnimationFrame(() =>
@@ -315,7 +347,7 @@ function Test({ e }: { e: Run }) {
               Finalizar
             </button>
           ) : (
-            <button className="btn" onClick={() => jump(e.current + 1)}>
+            <button className="btn" disabled={busy} onClick={() => jump(e.current + 1)}>
               Siguiente
             </button>
           )}
@@ -329,31 +361,42 @@ function Test({ e }: { e: Run }) {
           {e.ids.map((id, i) => (
             <button
               className="btn secondary number"
+              disabled={busy}
               key={id}
               aria-label={
                 'Pregunta ' +
                 (i + 1) +
                 (e.marked.includes(id) ? ' marcada' : '') +
-                (e.answers[id]?.trim() ? ' respondida' : '')
+                (hasText(id) ? ' respondida' : '')
               }
               aria-current={e.current === i ? 'step' : undefined}
               onClick={() => jump(i)}
             >
               {i + 1}
-              {e.marked.includes(id) ? ' ⚑' : e.answers[id]?.trim() ? ' ✓' : ''}
+              {e.marked.includes(id) ? ' ⚑' : hasText(id) ? ' ✓' : ''}
             </button>
           ))}
         </div>
         <small>Se guarda en este navegador. El reloj sigue corriendo si salís.</small>
+        {q.kind === 'oral' && !!e.end && (
+          <small>Al vencer el tiempo, se corrige el texto guardado hasta ese momento.</small>
+        )}
+        {untranscribed > 0 && (
+          <div className="oralNote" role="status">
+            Hay {untranscribed} {untranscribed === 1 ? 'audio sin texto' : 'audios sin texto'}.
+            Transcribí antes de entregar para que se puedan evaluar.
+          </div>
+        )}
         {ask ? (
           <Info>
             <p>
-              Hay {e.ids.length - answered} sin responder. Después de entregar solo podrás revisar y
-              autoevaluar las respuestas abiertas.
+              Hay {e.ids.length - answered} sin responder. Después de entregar ya no podrás
+              modificar el texto.
             </p>
             <div className="row">
               <button
                 className="btn"
+                disabled={busy}
                 onClick={() => {
                   change({ delivered: true })
                   window.scrollTo(0, 0)
@@ -367,7 +410,7 @@ function Test({ e }: { e: Run }) {
             </div>
           </Info>
         ) : (
-          <button className="btn" onClick={() => confirmEnd(true)}>
+          <button className="btn" disabled={busy} onClick={() => confirmEnd(true)}>
             Entregar simulacro
           </button>
         )}
@@ -375,7 +418,7 @@ function Test({ e }: { e: Run }) {
     </div>
   )
 }
-function Results({ e }: { e: Run }) {
+function Results({ e, recordings, reset }: { e: Run; recordings: Tracks; reset: () => void }) {
   const { p, save } = useApp()
   const { items, right, missing, score } = grade(e)
   const wrong = items.filter((q) => !correct(e, q))
@@ -454,6 +497,12 @@ function Results({ e }: { e: Run }) {
             {(right * 100) / items.length >= e.pass ? 'Alcanzaste' : 'Todavía no alcanzaste'} tu
             objetivo de {e.pass}%.
           </p>
+          {items.some((q) => q.kind === 'oral') && (
+            <small>
+              En el oral se cuenta un acierto si se detectan las tres ideas sin contradicciones.
+              Revisá la evidencia y el modelo debajo.
+            </small>
+          )}
           {group('Por autor y módulo', (q) => q.c.m + ' · ' + q.c.author)}
           {group('Por dificultad', (q) => levelNames[q.level])}
           {group('Por concepto', (q) => q.c.term)}
@@ -481,20 +530,29 @@ function Results({ e }: { e: Run }) {
               intervalo.
             </p>
           )}
-          <button className="btn secondary" onClick={() => save({ exam: null })}>
+          <button
+            className="btn secondary"
+            onClick={() => {
+              reset()
+              save({ exam: null })
+            }}
+          >
             Nuevo simulacro
           </button>
         </section>
       </div>
       <h2>Revisión pregunta por pregunta</h2>
       {items.map((q, i) => (
-        <details key={q.id}>
+        <details
+          key={q.id}
+          open={q.kind === 'oral' && i === items.findIndex((item) => item.kind === 'oral')}
+        >
           <summary>
             {i + 1}. {q.c.term} · {correct(e, q) ? 'Correcta' : 'A reforzar'}
           </summary>
           <div className="stack">
             <Prompt q={q} />
-            <Review q={q} answer={e.answers[q.id]} ok={correct(e, q)} />
+            <Review q={q} answer={e.answers[q.id]} ok={correct(e, q)} audio={recordings[q.id]} />
           </div>
         </details>
       ))}
@@ -503,6 +561,7 @@ function Results({ e }: { e: Run }) {
 }
 export default function Exam() {
   const { p, path, go, save } = useApp()
+  const [recordings, setRecordings] = useState<Tracks>({})
   const param = path.split('/')[1]
   const [mode, select] = useState(modes.some((v) => v[0] === param) ? param : '')
   const e = p.exam
@@ -514,9 +573,13 @@ export default function Exam() {
       />
       {e ? (
         e.delivered ? (
-          <Results e={e} />
+          <Results e={e} recordings={recordings} reset={() => setRecordings({})} />
         ) : (
-          <Test e={e} />
+          <Test
+            e={e}
+            recordings={recordings}
+            store={(id, blob) => setRecordings((prev) => ({ ...prev, [id]: blob }))}
+          />
         )
       ) : mode ? (
         <Setup

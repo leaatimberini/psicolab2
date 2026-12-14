@@ -1,4 +1,5 @@
 import { readFileSync, statSync } from 'node:fs'
+import { checkOral, oralRubrics } from '../src/lib/oral'
 import { clips } from '../src/content/clips'
 import timing from '../src/content/timing.json'
 import audio from '../src/content/audio.json'
@@ -153,6 +154,54 @@ describe('Exámenes y respaldo', () => {
     expect(() => decode(JSON.stringify({ ...initial, read: ['999'] }))).toThrow()
     expect(() => decode(JSON.stringify({ ...initial, version: 99 }))).toThrow()
     expect(decode(JSON.stringify({ ...initial, version: 1, plan: undefined }))).toEqual(initial)
+  })
+})
+
+describe('Verificación de respuestas orales', () => {
+  const items = bank.filter((q) => q.kind === 'oral')
+  it('cubre cada consigna y rechaza confirmaciones vacías, copias y contradicciones', () => {
+    expect(Object.keys(oralRubrics).sort()).toEqual(items.map((q) => q.c.id).sort())
+    for (const q of items) {
+      const check = (text: string) => checkOral(q.c.id, text)
+      const report = check(q.correct)
+      expect(report.ok, q.id).toBe(true)
+      expect(report.criteria.every((c) => c.evidence && c.tip && c.idea)).toBe(true)
+      for (const bad of [
+        '',
+        'Respondí en voz alta',
+        q.prompt,
+        q.c.error,
+        'No me acuerdo, no sé qué responder.',
+      ]) {
+        expect(check(bad).ok, q.id).toBe(false)
+      }
+      expect(check(q.correct + ' ' + q.c.error).conflict, q.id).toBeTruthy()
+      for (const wrong of items.filter((other) => other !== q)) {
+        expect(check(wrong.correct).ok, q.id + ' ≠ ' + wrong.id).toBe(false)
+      }
+    }
+  })
+  it('acepta una paráfrasis y distingue lo incompleto de una inversión de niveles', () => {
+    const partial = checkOral('7-16', 'Primero miro qué puede hacer solo.')
+    expect(partial.found).toBe(1)
+    const response =
+      'Comparo lo que resuelve solo y lo que logra con ayuda. La diferencia entre ambos desempeños es la zona de desarrollo próximo.'
+    expect(checkOral('7-16', response).ok).toBe(true)
+    expect(checkOral('7-16', response + ' El nivel real es lo que hace con ayuda.').ok).toBe(false)
+    expect(
+      checkOral('7-16', response + ' Es falso que el nivel real es lo que hace con ayuda.').ok,
+    ).toBe(true)
+  })
+  it('califica las orales por el texto en simulacros mixtos y conserva la autoevaluación escrita', () => {
+    const q = items[0]
+    const written = bank.find((x) => x.kind === 'essay')!
+    const e = makeExam('Mixto', [q, written], 0, 60, 10)
+    e.grades[q.id] = true
+    e.answers[q.id] = 'Respondí en voz alta'
+    expect(grade(e).score).toBe(0)
+    expect(grade(e).missing).toEqual([written])
+    e.answers[q.id] = q.correct
+    expect(grade(e).score).toBe(50)
   })
 })
 

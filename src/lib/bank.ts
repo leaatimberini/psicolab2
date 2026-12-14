@@ -1,5 +1,6 @@
 import { concepts, byId, topic, shuffle, type Concept } from '../content/catalog'
 import { oral, real, applications, recognition, contrasts, assertions } from '../content/extra'
+import { checkOral } from './oral'
 import { oralAnswers } from '../content/oralAnswers'
 import { cases } from '../content/cases'
 import { relations } from '../content/relations'
@@ -197,6 +198,7 @@ export function makeExam(
   }
 }
 export function correct(e: Exam, q: Item) {
+  if (q.kind === 'oral') return checkOral(q.c.id, e.answers[q.id]).ok
   return q.options.length ? e.answers[q.id] === q.correct : !!e.grades[q.id]
 }
 export function grade(e: Exam) {
@@ -206,6 +208,8 @@ export function grade(e: Exam) {
     items,
     right,
     score: Math.round((100 * right) / items.length),
-    missing: items.filter((q) => !q.options.length && e.grades[q.id] === undefined),
+    missing: items.filter(
+      (q) => !q.options.length && q.kind !== 'oral' && e.grades[q.id] === undefined,
+    ),
   }
 }
