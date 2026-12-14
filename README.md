@@ -2,13 +2,14 @@
 
 **Aprendé, comprendé y conectá.** Herramienta independiente para preparar Teorías y Sistemas Psicológicos II. Está pensada para primer año de Psicología. No representa a la UAI ni garantiza una calificación.
 
-[Abrir PsicoLab II](https://psicolab2.vercel.app/) · [Estudiar](https://psicolab2.vercel.app/estudiar) · [Simulacros](https://psicolab2.vercel.app/examenes)
+[Abrir PsicoLab II](https://psicolab2.vercel.app/) · [Videoclases](https://psicolab2.vercel.app/videos) · [Estudiar](https://psicolab2.vercel.app/estudiar) · [Simulacros](https://psicolab2.vercel.app/examenes)
 
 ## Para empezar
 
 Elegí **Empezar a estudiar** para recorrer una ficha con seis niveles o entrá en **Mi parcial** para indicar la fecha y el tiempo disponible. Después de estudiar, intentá recuperar las ideas sin mirar. En **Mi progreso** podés ver qué cuestiones necesitan repaso y por qué.
 
 - Ocho módulos, 165 conceptos, dos ejemplos por ficha y una situación adicional de transferencia.
+- Ocho [videoclases y audios](docs/MULTIMEDIA.md) con 40 escenas, subtítulos, pausas para pensar y un desafío por módulo. Las 165 fichas incluyen narración de la explicación y del ejemplo.
 - Seis historias, ocho simulaciones y la tabla interactiva de mecanicismo y organicismo. Hay once juegos, incluidos los tres modos compartidos con el banco de preguntas.
 - 916 consignas en siete tipos, 165 flashcards y diez modelos configurables del parcial completo. Las actividades abiertas se revisan con modelos y autoevaluación.
 - Tutor de consulta local, mapa, biblioteca imprimible, planificador, favoritos, temas de lectura y progreso en el navegador.

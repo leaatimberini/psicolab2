@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import '@fontsource-variable/dm-sans/index.css'
 import './globals.css'
 import './study.css'
+import './media.css'
 const title = 'PsicoLab II · Teorías y Sistemas Psicológicos II'
 const description =
   'Aprendé, comprendé y conectá. Módulos, historias y simulacros independientes para preparar tu parcial de Psicología.'

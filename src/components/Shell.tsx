@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import {
   House,
+  Clapperboard,
   BookOpen,
   Gamepad2,
   ClipboardList,
@@ -30,6 +31,7 @@ import { initial, storageKey, decode, type Profile } from '@/lib/learning'
 import { App, Tile } from './common'
 import Home from './Home'
 import { search, byId } from '@/content/catalog'
+const Videos = dynamic(() => import('@/media/Videos'))
 const Learn = dynamic(() => import('./Learn'))
 const Tools = dynamic(() => import('./Tools'))
 const Practice = dynamic(() => import('./Practice'))
@@ -42,6 +44,7 @@ const nav = [
   ['practicar', 'Practicar', Gamepad2],
   ['examenes', 'Exámenes', ClipboardList],
   ['progreso', 'Mi progreso', ChartNoAxesColumn],
+  ['videos', 'Videoclases', Clapperboard],
   ['laboratorio', 'Laboratorio', FlaskConical],
   ['historias', 'PsicoHistorias', MessagesSquare],
   ['mapa', 'Mapa mental', Network],
@@ -198,7 +201,7 @@ export default function Shell({ start = 'inicio' }: { start?: string }) {
       <nav aria-label="Principal">{links(0, 5)}</nav>
       <div className="divider" />
       <div className="navtitle">Explorar</div>
-      <nav aria-label="Recursos">{links(5, 10)}</nav>
+      <nav aria-label="Recursos">{links(5, 11)}</nav>
     </>
   )
   const menu = (
@@ -219,7 +222,7 @@ export default function Shell({ start = 'inicio' }: { start?: string }) {
             {date ? 'Ver mi plan' : 'Configurar fecha'}
           </b>
         </a>
-        <nav>{links(11, 12)}</nav>
+        <nav>{links(12, 13)}</nav>
       </div>
     </>
   )
@@ -227,6 +230,7 @@ export default function Shell({ start = 'inicio' }: { start?: string }) {
   const c = byId(p.last)!
   let screen
   if (page === 'inicio') screen = <Home />
+  else if (page === 'videos') screen = <Videos id={Number(arg)} />
   else if (['estudiar', 'tema', 'biblioteca'].includes(page)) screen = <Learn />
   else if (['tutor', 'mapa'].includes(page)) screen = <Tools />
   else if (['practicar', 'tarjetas', 'casos', 'sesion', 'juegos'].includes(page))

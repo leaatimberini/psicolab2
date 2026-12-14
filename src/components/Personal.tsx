@@ -795,9 +795,11 @@ function Settings() {
                 : 'Abrí la versión publicada con conexión para que se descarguen los materiales en un navegador compatible.'}
             </p>
             <small>
-              Las referencias externas requieren internet. En Safari podés usar Compartir y agregar
-              la app a la pantalla de inicio. Conviene exportar una copia antes de cambiar de
-              navegador o empezar a usar la app instalada.
+              Las láminas y los textos están incluidos en la descarga inicial. Los audios y videos
+              se guardan a medida que los reproducís, si hay espacio. Las referencias externas
+              requieren internet. En Safari podés usar Compartir y agregar la app a la pantalla de
+              inicio. Conviene exportar una copia antes de cambiar de navegador o empezar a usar la
+              app instalada.
             </small>
           </section>
         </div>

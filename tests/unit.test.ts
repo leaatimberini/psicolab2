@@ -1,3 +1,7 @@
+import { readFileSync, statSync } from 'node:fs'
+import { clips } from '../src/content/clips'
+import timing from '../src/content/timing.json'
+import audio from '../src/content/audio.json'
 import { it, expect, describe } from 'vitest'
 import { concepts, topic, modules, byId, search, refs, shuffle } from '../src/content/catalog'
 import { bank, pick, grade, makeExam, validQuestion } from '../src/lib/bank'
@@ -149,5 +153,62 @@ describe('Exámenes y respaldo', () => {
     expect(() => decode(JSON.stringify({ ...initial, read: ['999'] }))).toThrow()
     expect(() => decode(JSON.stringify({ ...initial, version: 99 }))).toThrow()
     expect(decode(JSON.stringify({ ...initial, version: 1, plan: undefined }))).toEqual(initial)
+  })
+})
+
+describe('Material audiovisual', () => {
+  it('incluye narración, ejemplo y punto de salto para cada ficha', () => {
+    const tracks: Record<string, number[]> = audio
+    expect(Object.keys(tracks)).toHaveLength(concepts.length)
+    for (const c of concepts) {
+      const [split, duration] = tracks[c.id]
+      expect(split).toBeGreaterThan(0)
+      expect(duration).toBeGreaterThan(split)
+      expect(statSync('public/media/a' + c.id + '.mp3').size).toBeGreaterThan(1024)
+    }
+  })
+  it('incluye un guion, un desafío distinto y una línea de tiempo por módulo', () => {
+    expect(clips.map((clip) => clip.id)).toEqual(modules.map((_, index) => index + 1))
+    expect(timing).toHaveLength(modules.length)
+    expect(new Set(clips.map((clip) => clip.check.prompt)).size).toBe(modules.length)
+  })
+
+  it.each(clips)('vincula el video $id con su concepto central y un desafío válido', (clip) => {
+    const { related, check } = clip
+    expect(byId(related[0])?.m).toBe(clip.id)
+    expect(new Set(related).size).toBe(related.length)
+    for (const id of related) expect(byId(id), id).toBeDefined()
+    expect(check.options).toHaveLength(3)
+    expect(new Set(check.options.map((option) => option.trim())).size).toBe(3)
+    expect([0, 1, 2]).toContain(check.correct)
+    for (const text of [clip.title, clip.intro, check.prompt, check.explain, ...check.options]) {
+      expect(text.trim()).not.toBe('')
+    }
+  })
+
+  it.each(clips)('sincroniza las cinco escenas del video $id con sus subtítulos', (clip) => {
+    const times = timing[clip.id - 1]
+    const file = 'public/media/m' + clip.id
+    for (const ext of ['.mp4', '.mp3', '-0.webp', '-1.webp', '-2.webp', '-3.webp', '-4.webp']) {
+      expect(statSync(file + ext).size).toBeGreaterThan(1024)
+    }
+    expect(clip.frames).toHaveLength(5)
+    expect(times).toHaveLength(clip.frames.length + 1)
+    expect(times[0]).toBe(0)
+    const timestamp = (seconds: number) =>
+      new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23)
+    const subtitles = readFileSync(`public/media/m${clip.id}.vtt`, 'utf8')
+      .trim()
+      .replaceAll('\r\n', '\n')
+      .split(/\n{2,}/)
+    expect(subtitles[0]).toBe('WEBVTT')
+    expect(subtitles).toHaveLength(clip.frames.length + 1)
+    clip.frames.forEach(({ title, cue, line }, index) => {
+      expect([title, cue, line].every((text) => text.trim().length > 0)).toBe(true)
+      expect(times[index + 1]).toBeGreaterThan(times[index])
+      const [interval, ...caption] = subtitles[index + 1].split('\n')
+      expect(interval).toBe(`${timestamp(times[index])} --> ${timestamp(times[index + 1])}`)
+      expect(caption.join(' ')).toBe(line)
+    })
   })
 })

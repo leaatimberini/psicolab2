@@ -1,6 +1,7 @@
 import { useApp, Bar, Tile } from './common'
 import {
   BookOpen,
+  CirclePlay,
   Clock3,
   ArrowRight,
   ChevronRight,
@@ -126,10 +127,15 @@ export default function Home() {
               {Math.max(1, list.length - read) * 3} min aprox.
             </span>
           </div>
-          <a href={'#tema/' + c.id} className="btn heroCta">
-            {p.read.length || p.last !== '1-1' ? 'Continuar estudiando' : 'Empezar a estudiar'}{' '}
-            <ArrowRight size={19} />
-          </a>
+          <div className="row heroButtons">
+            <a href={'#tema/' + c.id} className="btn heroCta">
+              {p.read.length || p.last !== '1-1' ? 'Continuar estudiando' : 'Empezar a estudiar'}{' '}
+              <ArrowRight size={19} />
+            </a>
+            <a className="btn secondary heroVideo" href={'#videos/' + c.m}>
+              <CirclePlay size={20} /> Ver video
+            </a>
+          </div>
         </div>
       </article>
       <div className="sectionTitle">

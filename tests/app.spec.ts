@@ -148,6 +148,8 @@ test('doce resoluciones sin desborde', async ({ page }) => {
       'inicio',
       'estudiar',
       'tema/4-25',
+      'videos',
+      'videos/6',
       'practicar',
       'tarjetas',
       'examenes/completo',
@@ -179,6 +181,7 @@ test('primera descarga y recarga sin red', async ({ page, context }) => {
     'examenes/rapido',
     'historias/4',
     'laboratorio/8',
+    'videos/4',
   ]) {
     await visit(page, route)
     await expect(page.locator('main h1').first()).toBeVisible()
@@ -211,6 +214,8 @@ test('accesibilidad y navegación por teclado', async ({ page, browserName }) =>
   for (const path of [
     'inicio',
     'tema/1-1',
+    'videos',
+    'videos/1',
     'practicar',
     'examenes',
     'ajustes',
@@ -243,6 +248,7 @@ test('rutas de acceso directo y navegación interna', async ({ page }) => {
     'historias',
     'mapa',
     'biblioteca',
+    'videos',
     'tutor',
   ]) {
     const response = await page.goto('/' + dest)

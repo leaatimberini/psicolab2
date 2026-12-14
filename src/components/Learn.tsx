@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Check,
+  Clapperboard,
   ArrowRight,
   BookOpen,
   MessagesSquare,
@@ -15,6 +16,7 @@ import {
   GraduationCap,
 } from 'lucide-react'
 import { useApp, Head, Tile, Info, Favorite, Bar, TopicSelect } from './common'
+import { Narration, VideoLink } from '@/media/Help'
 import { ModuleList } from './Home'
 import {
   concepts,
@@ -72,6 +74,7 @@ function Module({ m }: { m: number }) {
             <strong>{first.goal}</strong>
             <p>{guides[m - 1].summary}</p>
           </Info>
+          <VideoLink m={m} />
           <div className="row between">
             <h2>Conceptos</h2>
             <small>
@@ -191,11 +194,7 @@ function Lesson({ c, step }: { c: Concept; step: number }) {
             {step === 1 ? (
               <>
                 <h2>Explicámelo fácil</h2>
-                <p className="lead">{c.easy}</p>
-                <Info>
-                  <b>Imaginate esta situación</b>
-                  <p>{c.example}</p>
-                </Info>
+                <Narration c={c} />
                 <details>
                   <summary>Probá explicarlo con tus palabras</summary>Tapá el texto e intentá
                   explicárselo a alguien que nunca cursó la materia. Si te falta una palabra, volvé
@@ -324,6 +323,7 @@ function Lesson({ c, step }: { c: Concept; step: number }) {
               {p.read.includes(c.id) ? 'Seguir con el recorrido' : 'Marcar como leído'}
             </button>
           </div>
+          <VideoLink m={c.m} />
           <Tile href={'tutor/' + c.id} title="Preguntale a PsicoTutor" icon={<MessagesSquare />} />
           <Tile
             href={'sesion/tema/' + c.id}
@@ -564,6 +564,15 @@ export default function Learn() {
         title="Estudiar"
         sub="Siete módulos bibliográficos y un recorrido para conectar autores."
       />
+      <Tile
+        href="videos"
+        title="Videoclases"
+        icon={<Clapperboard />}
+        subtitle="Ocho casos animados con audio y escenas para repasar"
+      />
+      <div className="sectionTitle">
+        <h2>Módulos</h2>
+      </div>
       <ModuleList />
       <div className="sectionTitle">
         <h2>Otros recorridos</h2>

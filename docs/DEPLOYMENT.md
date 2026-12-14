@@ -10,8 +10,8 @@
 2. Seleccioná Node.js 24.x. Conservá la detección del directorio de salida de Next.js. El comando de instalación reproducible es `npm ci`.
 3. Configurá **Build Command** como `npm run build`. La segunda parte de ese script genera `public/sw.js` con las rutas y los nombres de los archivos de esta compilación. Ejecutar únicamente `next build` omitiría ese paso.
 4. No se necesitan variables de entorno, bases de datos ni claves. Iniciá el despliegue o usá la integración Git ya conectada. Verificá el estado **Ready** y la URL asignada por Vercel. No publiques el PDF original.
-5. Comprobá en la URL de producción que carguen la portada, `/estudiar`, `/practicar`, `/examenes`, `/sw.js`, `/manifest.webmanifest` y `/512.png`. Revisá una lección y un simulacro, recargá y comprobá que retenga la sesión.
-6. En Configuración, esperá que el servicio local esté activo. Desconectá la red y recargá. Abrí las tarjetas y una historia. Al volver a conectarte, si se instaló una versión nueva, usá **Actualizar materiales**. Si la descarga inicial queda incompleta, volvé a entrar con conexión y espacio libre.
+5. Comprobá en la URL de producción que carguen la portada, `/estudiar`, `/videos`, `/practicar`, `/examenes`, `/sw.js`, `/manifest.webmanifest` y `/512.png`. Revisá una lección y un simulacro, recargá y comprobá que retenga la sesión.
+6. En Configuración, esperá que el servicio local esté activo. Desconectá la red y recargá. Abrí las tarjetas, una historia y una videoclase. La narración y el video se intentan guardar al reproducirlos con conexión. Consultá [Multimedia](MULTIMEDIA.md) para ver los detalles. Al volver a conectarte, si se instaló una versión nueva, usá **Actualizar materiales**. Si la descarga inicial queda incompleta, volvé a entrar con conexión y espacio libre.
 
 Para corregir un incidente se puede volver a una compilación anterior desde Deployments. Si un cambio modifica el esquema de progreso o los identificadores, verificá también el lector de respaldos de esa versión antes de revertir.
 

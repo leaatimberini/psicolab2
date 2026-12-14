@@ -1,0 +1,551 @@
+.heroButtons {
+  margin-top: 22px;
+  gap: 10px;
+}
+.heroButtons .heroCta {
+  margin-top: 0;
+}
+.heroButtons .heroVideo {
+  color: #462995;
+  background: #ffffffbe;
+  border-color: #c6b8fb;
+  min-height: 48px;
+}
+.heroButtons .heroVideo:hover {
+  background: white;
+}
+.videoLink,
+.film,
+.voiceNote {
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  border-radius: 17px;
+}
+.videoLink {
+  display: grid;
+  grid-template-columns: min(29%, 108px) minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 12px;
+  gap: 14px;
+}
+.videoLink small,
+.filmCopy small,
+.chapters small {
+  color: var(--primary);
+  font-weight: 680;
+}
+.videoLink strong,
+.chapters strong {
+  display: block;
+  line-height: 1.25;
+  margin-top: 4px;
+}
+.miniScene,
+.filmCover {
+  position: relative;
+  overflow: hidden;
+  background: #eeedff;
+}
+.miniScene {
+  border-radius: 10px;
+}
+.miniScene svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  fill: #23175cc9;
+  color: white;
+}
+.miniScene img,
+.film img,
+.moviePicture img,
+.moviePicture video,
+.chapters img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  display: block;
+}
+.filmGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(242px, 100%), 1fr));
+  gap: 20px;
+}
+.film {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.film:hover,
+.videoLink:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px #3619600e;
+}
+.filmTime {
+  position: absolute;
+  bottom: 11px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e1845ed;
+  color: #fff;
+  border-radius: 24px;
+  font-size: 0.8rem;
+  padding: 5px 10px;
+  font-weight: 700;
+}
+.filmCopy {
+  padding: 18px 19px 14px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+.filmCopy h2 {
+  font-size: 1.19rem;
+}
+.filmCopy p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+}
+.filmCopy strong {
+  margin-top: auto;
+}
+.voiceNote {
+  padding: 8px 14px 10px;
+  background: color-mix(in srgb, var(--soft) 46%, var(--card));
+}
+.voiceText {
+  transition: box-shadow 0.25s;
+}
+.voiceText.speaking {
+  box-shadow:
+    -5px 0 var(--card),
+    -9px 0 var(--primary);
+}
+.info .voiceText.speaking {
+  box-shadow:
+    -5px 0 var(--soft),
+    -9px 0 var(--primary);
+}
+.mediaBar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  line-height: 1;
+  font-size: 0.83rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.mediaBar input {
+  min-width: 20px;
+  width: 60px;
+  flex: 1;
+  height: 38px;
+  margin: 0;
+  cursor: pointer;
+}
+.mediaBar select {
+  min-height: 40px;
+  border-radius: 10px;
+  padding: 4px 5px;
+  font-size: 0.93rem;
+}
+.mediaBar button,
+.movieExtras button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+.mediaBar .listen {
+  border-radius: 100%;
+  background: #6843e4;
+  color: white;
+}
+.mediaBar .listen:hover {
+  background: #4e2aad;
+}
+.movie {
+  background: #1c1937;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px #28295f14;
+  color: #fff;
+  color-scheme: dark;
+}
+.moviePicture {
+  aspect-ratio: 3/2;
+  position: relative;
+  min-height: 0;
+}
+.moviePicture :is(video, img, .movieTap) {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+.movieTap {
+  display: grid;
+  place-items: center;
+}
+.movieTap span {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  background: #37248dec;
+  border: 2px solid #fffd;
+  box-shadow: 0 5px 15px #21174929;
+  padding-left: 4px;
+}
+.movieTap:hover span {
+  background: #5533d5;
+}
+.movieTap:focus-visible {
+  outline-offset: -4px;
+  outline-color: #8765ff;
+}
+.movieControls {
+  padding: 13px 16px 12px;
+  display: grid;
+  gap: 10px;
+}
+.movieControls .mediaBar input {
+  accent-color: #b6a1ff;
+}
+.movieControls .mediaBar select {
+  color: white;
+  background: #312e4c;
+  border-color: #615d7e;
+}
+.movieControls .listen {
+  background: #7753f3;
+}
+.movieControls :focus-visible {
+  outline-color: #dfd5ff;
+}
+.pauseCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #1b143fef;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: safe center;
+  overflow: auto;
+  padding: 6%;
+  text-align: center;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+}
+.pauseCard strong {
+  color: #c7bcff;
+}
+.pauseCard p {
+  max-width: 37ch;
+}
+.pauseCard .btn {
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .pauseCard {
+    line-height: 1.3;
+    gap: 8px;
+    font-size: 0.96rem;
+    padding: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .movie .modeSwitch button {
+    font-size: 0.74rem;
+    padding-inline: 6px;
+  }
+}
+.movieSub {
+  text-align: center;
+  line-height: 1.5;
+  padding: 10px 18px 0;
+  font-weight: 580;
+}
+.movieExtras,
+.modeSwitch {
+  display: flex;
+  align-items: center;
+}
+.modeSwitch {
+  background: #322e50;
+  border-radius: 11px;
+  padding: 3px;
+}
+.modeSwitch button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 640;
+  padding: 8px 11px;
+  min-height: 36px;
+  border-radius: 9px;
+}
+.movieExtras button {
+  border-radius: 10px;
+}
+.movieExtras button:hover,
+.modeSwitch button:hover {
+  background: #454063;
+}
+.movieExtras button[aria-pressed='true'],
+.modeSwitch button[aria-pressed='true'] {
+  color: #33276e;
+  background: #efeaff;
+}
+.movieExtras svg {
+  width: 21px;
+}
+.movie:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  background: #0c0a1a;
+}
+.movie:fullscreen .moviePicture {
+  flex: 1;
+}
+.movie:fullscreen .movieControls,
+.movie:fullscreen .movieSub {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+.chapters {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+}
+.chapters .row {
+  padding: 2px 7px 7px;
+}
+.chapters button {
+  display: grid;
+  grid-template-columns: min(29%, 75px) minmax(0, 1fr);
+  text-align: left;
+  align-items: center;
+  padding: 8px;
+  gap: 14px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+}
+.chapters img {
+  border-radius: 9px;
+}
+.chapters button:hover {
+  background: var(--bg);
+}
+.chapters button[aria-current] {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.chapters label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 20px 1fr;
+  font-weight: 560;
+  line-height: 1.4;
+  padding: 12px 6px 3px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.movieText {
+  gap: 10px;
+  padding-block: 15px 23px;
+}
+.movieText p {
+  line-height: 1.7;
+}
+.application,
+.videoCredits {
+  margin-top: 20px;
+}
+.videoCredits {
+  max-width: 100%;
+}
+.paired {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.paired img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.paired figcaption {
+  font-weight: 670;
+  line-height: 1.4;
+  font-size: 0.91rem;
+}
+.paired small {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+.comparison p {
+  line-height: 1.65;
+  font-size: 0.97rem;
+}
+.application #desafio {
+  scroll-margin-top: 20px;
+}
+@media (min-width: 941px) and (max-height: 940px) {
+  .sidebar nav a {
+    min-height: 40px;
+  }
+  .sidebar nav {
+    gap: 2px;
+  }
+  .side-top {
+    padding-block: 22px;
+  }
+}
+@media (min-width: 941px) and (max-height: 820px) {
+  .sidebar nav a {
+    min-height: 36px;
+  }
+  .side-top {
+    padding-block: 16px;
+  }
+  .side-end {
+    padding-top: 14px;
+  }
+}
+@media (min-width: 941px) and (max-height: 735px) {
+  .sidebar nav a {
+    min-height: 33px;
+  }
+  .sidebar .divider {
+    margin-block: 8px;
+  }
+  .side-top {
+    padding-block: 11px;
+  }
+  .side-end {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 1100px) {
+  .heroButtons .btn {
+    padding: 11px 14px;
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+  .chapters {
+    padding: 14px;
+  }
+  .chapters button {
+    gap: 9px;
+  }
+}
+@media (max-width: 760px) {
+  .heroButtons {
+    margin-top: 16px;
+    gap: 8px;
+    width: 120%;
+  }
+  .heroButtons .btn {
+    padding: 9px 11px;
+    font-size: 0.85rem;
+    min-height: 44px;
+  }
+  .head:has(+ .cinema) {
+    margin-bottom: 16px;
+  }
+  .head:has(+ .cinema) .pill {
+    font-size: 0.81rem;
+  }
+}
+@media (max-width: 550px) {
+  .heroButtons {
+    width: 100%;
+  }
+  .heroButtons .btn {
+    padding-inline: 10px;
+    gap: 5px;
+  }
+  .heroButtons .btn svg {
+    width: 17px;
+  }
+  .filmGrid {
+    gap: 16px;
+  }
+  .movieControls {
+    padding: 12px;
+    gap: 8px;
+  }
+  .movieControls .row {
+    gap: 6px;
+  }
+  .modeSwitch button {
+    gap: 5px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
+  }
+  .movieExtras button {
+    width: 35px;
+  }
+  .voiceNote {
+    padding: 6px 10px 10px;
+  }
+  .mediaBar {
+    gap: 6px;
+    font-size: 0.78rem;
+  }
+  .mediaBar select {
+    padding: 3px;
+    font-size: 0.86rem;
+  }
+  .movieTap span {
+    width: 49px;
+    height: 49px;
+  }
+  .movieText {
+    gap: 7px;
+  }
+}
+@media (max-width: 390px) {
+  .heroButtons .btn {
+    font-size: 0.79rem;
+    padding-inline: 8px;
+  }
+  .heroButtons .heroCta svg,
+  .modeSwitch svg {
+    display: none;
+  }
+  .movieExtras button {
+    width: 32px;
+  }
+  .mediaBar .listen {
+    width: 35px;
+    height: 35px;
+  }
+  .videoLink {
+    gap: 10px;
+  }
+}
+@media print {
+  .movie,
+  .chapters,
+  .voiceNote,
+  .videoLink {
+    display: none;
+  }
+}

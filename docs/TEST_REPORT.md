@@ -8,21 +8,27 @@ Pruebas locales del 13 y 14 de diciembre de 2026 en Windows con Node.js 24.14.0 
 |---|---|
 | `npm run lint` | ESLint sin hallazgos |
 | `npm run typecheck` | TypeScript estricto sin errores |
-| `npm run test` | 11 pruebas aprobadas en Vitest |
+| `npm run test` | 29 pruebas aprobadas en Vitest |
 | `npm run coverage:content` | 165 filas de contenido y 916 consignas |
-| `npm run build` | Next.js 16.5.1 compiló la portada y ocho accesos directos. El worker incluyó 48 recursos en la compilación medida |
-| `npm run test:e2e` | 24 pruebas aprobadas, ocho por motor, en 45,2 segundos |
+| `npm run build` | Next.js 16.5.1 compiló la portada y nueve accesos directos. El worker incluyó 100 recursos en la compilación medida |
+| `npm run test:e2e` | 33 pruebas aprobadas, once por motor, en 1,5 minutos |
 | `npm audit` | 0 vulnerabilidades notificadas en esta ejecución |
 
-Se verificaron lecturas, marcadores, búsqueda con teclado, tarjetas, refuerzo, navegación narrativa, tabla y juegos, reloj y estado de exámenes guardados, entrega y rúbrica, temas visuales, concentración, importación válida e inválida y restablecimiento. Las pruebas de recarga sin conexión partieron de una instalación completa y recorrieron material diferido en cada motor. Se verificó el acceso directo a las ocho secciones y el regreso al inicio. En la producción inicial del 14 de diciembre, la portada y las ocho secciones dieron HTTP 200. Se verificaron una lección, un simulacro recuperado sin conexión y una tarjeta en Chromium a 390 píxeles. Se detectó que la estructura interna de Vercel omitía las rutas directas del inventario del worker. Se corrigió con una lista compartida entre las rutas estáticas y el empaquetado, y se volvió a probar la apertura directa de las ocho secciones sin conexión en los tres motores locales.
+Se verificaron lecturas, marcadores, búsqueda con teclado, tarjetas, refuerzo, navegación narrativa, tabla y juegos, reloj y estado de exámenes guardados, entrega y rúbrica, temas visuales, concentración, importación válida e inválida y restablecimiento. Las pruebas de recarga sin conexión partieron de una instalación completa y recorrieron material diferido en cada motor. Se verificó el acceso directo a las nueve secciones y el regreso al inicio. En la producción inicial del 14 de diciembre, la portada y las ocho secciones dieron HTTP 200. Se verificaron una lección, un simulacro recuperado sin conexión y una tarjeta en Chromium a 390 píxeles. Se detectó que la estructura interna de Vercel omitía las rutas directas del inventario del worker. Se corrigió con una lista compartida entre las rutas estáticas y el empaquetado, y se volvió a probar la apertura directa de las ocho secciones sin conexión en los tres motores locales.
 
 El [informe de componentes](QA_INTERACCIONES.md) detalla los recorridos aislados.
 
-Los anchos de ventana fueron 320, 360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440 y 1920 píxeles CSS. Se comprobó el ancho del documento en diez vistas por tamaño en Chromium, Firefox y WebKit. Se inspeccionaron capturas del inicio, la lección, la historieta del señalamiento, el mapa y el tutor. Se ejecutó axe en Chromium en once vistas con reglas WCAG 2 A, AA, 2.1 AA y 2.2 AA, además de controles de teclado en Firefox y WebKit. Los controles automáticos no certifican conformidad integral.
+Los anchos de ventana fueron 320, 360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440 y 1920 píxeles CSS. Se comprobó el ancho del documento en doce vistas por tamaño en Chromium, Firefox y WebKit. Se inspeccionaron capturas del inicio, la lección, la historieta del señalamiento, el mapa y el tutor. Se ejecutó axe en Chromium en trece vistas con reglas WCAG 2 A, AA, 2.1 AA y 2.2 AA, además de controles de teclado en Firefox y WebKit. Los controles automáticos no certifican conformidad integral.
 
 Se corrigieron el contraste del enlace principal de la lección, la compilación dinámica del validador bloqueada en Firefox y el cambio de altura al entrar directamente a una sección. La prueba sin conexión se sincroniza con el aviso de inicio completo. La navegación con teclado contempla que WebKit puede enfocar primero un botón. Al revalidar un recurso en caché Firefox puede reportar 304. Se valida también que la pantalla sea interactiva.
 
-## Lighthouse móvil
+## Videoclases y audios
+
+Se verificó que FFmpeg decodificara los ocho MP4 y los 173 MP3 sin informar errores. Las pruebas de integridad contrastaron los 40 textos de subtítulos con los guiones, las marcas de tiempo y las referencias de los desafíos. Se revisaron visualmente las 40 láminas, el catálogo, el reproductor y la lectura con audio. La revisión auditiva fue por muestreo. No se verificó manualmente la pronunciación de cada palabra.
+
+En Chromium, Firefox y WebKit se probaron el salto al ejemplo, la reproducción de audio y video, la velocidad, las láminas con movimiento reducido, la pausa antes del desenlace, los subtítulos, la comparación y el desafío. Las pruebas de Playwright simularon la desconexión tras escuchar un archivo y verificaron una respuesta parcial 206 y el salto a la quinta escena tras recargar. Se incluyó una solicitud de copia al iniciar la reproducción para los reproductores nativos que omiten el servicio local. La simulación no equivale a una prueba de conectividad física en un teléfono.
+
+## Lighthouse móvil de la versión previa a las videoclases
 
 Una ejecución por ruta sobre el servidor de producción local en localhost, Lighthouse 13.8.0 con Chromium 160 sin interfaz gráfica. Simulación de Moto G Power, 412 × 823, factor de escala 1,75, CPU ×4, RTT 150 ms y 1.638,4 kb/s de rendimiento de red simulado. Las lecturas corresponden a aperturas de página independientes.
 
