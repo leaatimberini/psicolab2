@@ -1,3 +1,5 @@
+import {examplesFirst} from './examplesFirst'
+import {examplesLast} from './examplesLast'
 import {first, refsFirst} from './first'
 import {last, refsLast} from './last'
 
@@ -18,7 +20,7 @@ const index=arr.slice(0,i).filter(r=>r[0]===m).length
 const [author,title,goal,story,lab]=modules[m-1]
 const id=m+'-'+(index+1)
 const axis=m===8?['Complejidad','Aprendizaje','Historia y cultura','Epistemología'][Math.floor(index/4)]:undefined
-return {m,page,term,easy,theory,example,application,error,question,link,index,author,title,story,goal,lab,id,axis,ref:'Apunte · pág. '+page, level: m===8?4: index===0?1: /frente| vs|integra|cambio|principio|ley |dinámica/i.test(term)?3:2}
+return {m,page,term,easy,theory,example,second:examplesFirst[id]??examplesLast[id],application,error,question,link,index,author,title,story,goal,lab,id,axis,ref:'Apunte · pág. '+page, level: m===8?4: index===0?1: /frente| vs|integra|cambio|principio|ley |dinámica/i.test(term)?3:2}
 })
 export type Concept=typeof concepts[number]
 export const byId=(id:string)=>concepts.find(c=>c.id===id)
@@ -39,10 +41,11 @@ const other=concepts.filter(v=>v.id!==c.id)
 const rank=(pool:Concept[])=>pool.map(v=>({v,score:normal(v.term).split(' ').filter(w=>w.length>4&&normal(c.link+' '+c.theory).includes(w)).length*4+(normal(c.link).includes(normal(v.author.split(' ').at(-1)!))?2:0)})).sort((a,b)=>b.score-a.score)
 const same=rank(other.filter(v=>v.m===c.m))
 const diff=rank(other.filter(v=>v.m!==c.m))
-return [same[0].v,same[1].v,diff[0].v,diff.find(x=>x.v.m!==diff[0].v)!.v]
+return [same[0].v,same[1].v,diff[0].v,diff.find(x=>x.v.m!==diff[0].v.m)!.v]
 }
 export function shuffle<T>(items:T[],random=Math.random){
 const copy=items.slice()
 for(let i=copy.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
 return copy
 }
+

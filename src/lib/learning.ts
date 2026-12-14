@@ -1,5 +1,6 @@
 import {z} from 'zod'
 import {type Concept,concepts,byId} from '../content/catalog'
+z.config({jitless:true})
 const key=z.string().max(100)
 const validId=z.string().refine(s=>!!byId(s))
 const item=z.object({id:validId,q:key,date:z.number().nonnegative(),ok:z.boolean(),confidence:z.int().min(0).max(3),level:z.int().min(1).max(4),applied:z.boolean()})
@@ -16,6 +17,7 @@ const data=JSON.parse(raw)
 if(data?.version===1){data.version=2;data.milestones??={};data.plan??='';data.route??='inicio'}
 const p=schema.parse(data)
 const e=p.exam
+if(e&&(e.marked.some(id=>!e.ids.includes(id))||Object.keys(e.grades).some(id=>!e.ids.includes(id))||Object.keys(e.answers).some(id=>!e.ids.includes(id))))throw Error('Respuestas sin pregunta')
 if(e&&(e.current>=e.ids.length||new Set(e.ids).size!==e.ids.length||e.ids.some(id=>{
 const expected=validQuestion?.(id)
 const opts=e.options[id]
@@ -28,13 +30,25 @@ export function attempt(c:Concept,ok:boolean,q:string,level=c.level,confidence=o
 return {id:c.id,q,ok,date,level,confidence,applied}
 }
 const day=86400000
+// Anticipar repasos ya programados al acercar la fecha del parcial.
+export function withDate(p:Profile,date:string,now=Date.now()):Profile{
+const remaining=Date.parse(date)-now
+const schedule={...p.schedule}
+if(remaining>0){
+  const target=now+Math.min(remaining*.8,Math.max(600000,remaining/2))
+  for(const [id,entry] of Object.entries(schedule)){
+    if(entry.due>target)schedule[id]={...entry,due:target}
+  }
+}
+return {...p,date,plan:'auto',schedule}
+}
 export function record(p:Profile,...events:Attempt[]):Profile{
 const schedule={...p.schedule}
 for(const e of events){
 const box=!e.ok?0:e.confidence<=1?Math.max(0,(schedule[e.id]?.box??0)-1):Math.min(4,(schedule[e.id]?.box??0)+1)
 const interval=[10*60000,day,3*day,7*day,14*day][box]
 const left=Date.parse(p.date)-e.date
-const due=e.date+(left>0?Math.min(interval,Math.max(600000,left/2)):interval)
+const due=e.date+(left>0?Math.min(interval,left*.8,Math.max(600000,left/2)):interval)
 schedule[e.id]={due,box}
 }
 return {...p,schedule,attempts:[...p.attempts,...events].slice(-5000)}
@@ -59,3 +73,4 @@ return scores.sort((a,b)=>b.n-a.n).map(x=>x.c)
 export const xp=(p:Profile)=>p.read.length*5+p.attempts.reduce((n,e)=>n+(e.ok?10:2),0)+Object.keys(p.milestones).length*15
 export const toggle=(a:string[],k:string)=>a.includes(k)?a.filter(v=>v!==k):[...a,k]
 export const storageKey='psicolab-v2'
+
