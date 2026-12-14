@@ -905,6 +905,30 @@ footer {
   color: var(--muted);
   font-size: 0.8rem;
 }
+.developerCredit {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.875rem;
+}
+.developerCredit strong {
+  color: var(--ink);
+  display: inline-block;
+}
+.developerCredit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-weight: 650;
+}
+.developerCredit a:hover {
+  text-decoration-thickness: 2px;
+}
 .dialog {
   padding: 0;
   color: var(--ink);

@@ -386,6 +386,31 @@ export default function Shell({ start = 'inicio' }: { start?: string }) {
             <br />
             Apoyo independiente para estudiantes de Psicología. Sin afiliación oficial con la UAI.{' '}
             <a href="#biblioteca/fuentes">Fuentes y alcance</a>
+            <div className="developerCredit">
+              <span>
+                Desarrollado por: <strong>Leandro Emanuel Timberini</strong>
+              </span>
+              <a
+                href="https://www.instagram.com/leaa.emanuel/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <circle cx="12" cy="12" r="4.25" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                </svg>
+                Instagram: @leaa.emanuel
+              </a>
+            </div>
           </footer>
         </div>
         <nav className="bottom" aria-label="Navegación móvil">

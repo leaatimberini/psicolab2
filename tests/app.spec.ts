@@ -255,6 +255,12 @@ test('rutas de acceso directo y navegación interna', async ({ page }) => {
     // Firefox puede revalidar la copia que acaba de descargar el service worker.
     expect([200, 304]).toContain(response?.status())
     await expect(page.locator('main h1').first()).toBeVisible()
+    const footer = page.getByRole('contentinfo')
+    await expect(footer).toContainText('Desarrollado por: Leandro Emanuel Timberini')
+    await expect(footer.getByRole('link', { name: 'Instagram: @leaa.emanuel' })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/leaa.emanuel/',
+    )
     await page.waitForFunction(
       (r) => JSON.parse(localStorage.getItem('psicolab-v2') || '{}').route === r,
       dest,
