@@ -238,7 +238,8 @@ test('rutas de acceso directo y navegación interna', async ({ page }) => {
     'tutor',
   ]) {
     const response = await page.goto('/' + dest)
-    expect(response?.status()).toBe(200)
+    // Firefox puede revalidar la copia que acaba de descargar el service worker.
+    expect([200, 304]).toContain(response?.status())
     await expect(page.locator('main h1').first()).toBeVisible()
     await page.waitForFunction(
       (r) => JSON.parse(localStorage.getItem('psicolab-v2') || '{}').route === r,
