@@ -53,21 +53,13 @@ const contrasts: [string, string, string][] = [
     '3-22',
     'La acumulación conserva regularidades. Reestructurar exige revisar cómo se organiza el conocimiento.',
   ],
-  [
-    '3-23',
-    '3-24',
-    'Distinguí cuánto cambia una medida y qué se transforma en la organización.',
-  ],
+  ['3-23', '3-24', 'Distinguí cuánto cambia una medida y qué se transforma en la organización.'],
   [
     '4-9',
     '4-10',
     'La clave es qué alcance se atribuye a la equivalencia funcional entre mente y computadora.',
   ],
-  [
-    '4-14',
-    '4-15',
-    'Manipular símbolos por su forma difiere de comprender su significado.',
-  ],
+  ['4-14', '4-15', 'Manipular símbolos por su forma difiere de comprender su significado.'],
   [
     '4-17',
     '4-18',
@@ -165,16 +157,8 @@ const influences: [string, string, string][] = [
     '3-20',
     'Según la lectura de Chamorro, la complejidad de Morin influye en la integración de procesos que propone Pozo. Apunte, págs. 2 y 7.',
   ],
-  [
-    '5-7',
-    '7-1',
-    'Wertsch reconstruye la propuesta genética de Vygotsky. Apunte, págs. 6 y 7.',
-  ],
-  [
-    '5-7',
-    '7-16',
-    'Wertsch expone la zona de desarrollo próximo de Vygotsky. Apunte, pág. 7.',
-  ],
+  ['5-7', '7-1', 'Wertsch reconstruye la propuesta genética de Vygotsky. Apunte, págs. 6 y 7.'],
+  ['5-7', '7-16', 'Wertsch expone la zona de desarrollo próximo de Vygotsky. Apunte, pág. 7.'],
   [
     '5-13',
     '8-9',
@@ -236,8 +220,7 @@ export function tie(a: Concept, b: Concept) {
   const pair = ([x, y]: [string, string, string]) =>
     (x === a.id && y === b.id) || (x === b.id && y === a.id)
   const influence = influences.find(pair)
-  if (influence)
-    return { kind: 'Influencia documentada en el apunte', text: influence[2] }
+  if (influence) return { kind: 'Influencia documentada en el apunte', text: influence[2] }
   const contrast = contrasts.find(pair)
   if (contrast) return { kind: 'Diferencia teórica', text: contrast[2] }
   const bridge = bridges.find((g) => g.includes(a.id) && g.includes(b.id))
@@ -255,12 +238,8 @@ export function neighbors(c: Concept) {
   const bridge = bridges.flatMap((g) =>
     g[0] === c.id ? g.slice(1, 3) : g.includes(c.id) ? [g[0]] : [],
   )
-  const close = paths.flatMap((g) =>
-    g.filter((_, i) => g[i + 1] === c.id || g[i - 1] === c.id),
-  )
-  const group = paths.flatMap((g) =>
-    g.filter((_, i) => g[i + 2] === c.id || g[i - 2] === c.id),
-  )
+  const close = paths.flatMap((g) => g.filter((_, i) => g[i + 1] === c.id || g[i - 1] === c.id))
+  const group = paths.flatMap((g) => g.filter((_, i) => g[i + 2] === c.id || g[i - 2] === c.id))
   return [...new Set([...direct, ...bridge, ...close, ...group])]
     .map(byId)
     .filter((v): v is Concept => !!v && v !== c)

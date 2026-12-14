@@ -1,0 +1,157 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.steps a,
+.pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  font-weight: 650;
+  border-radius: 11px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-size: 0.91rem;
+  min-height: 47px;
+  padding: 8px 10px;
+}
+.steps a[aria-current],
+.steps a:hover,
+.pill,
+.number[aria-current] {
+  color: var(--primary);
+  background: var(--soft);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--line));
+}
+.pill {
+  min-height: 36px;
+}
+.lead {
+  font-size: 1.16rem;
+  font-weight: 590;
+  line-height: 1.6;
+}
+.reading,
+.flash {
+  max-width: 780px;
+  margin: auto;
+  width: 100%;
+}
+.flash h2 {
+  font-size: 1.9rem;
+  margin-top: 16px;
+}
+.flash {
+  padding: clamp(18px, 4vw, 46px);
+  gap: 23px;
+}
+.flip {
+  animation: turn 0.26s ease-out;
+}
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateY(-45deg);
+  }
+}
+.options {
+  gap: 10px;
+}
+.option,
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+.choice strong {
+  display: block;
+  font-size: 1.09rem;
+  margin-bottom: 4px;
+}
+.choice .badge {
+  width: 50px;
+  height: 50px;
+}
+.option {
+  border-radius: 13px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  font-weight: 570;
+  background: var(--card);
+  min-height: 54px;
+}
+.option b {
+  font-size: 0.9rem;
+  font-weight: 750;
+  background: var(--bg);
+  padding: 3px 10px;
+  border-radius: 8px;
+}
+.option[aria-pressed='true'],
+.option:not(:disabled):hover {
+  background: var(--soft);
+  border-color: var(--primary);
+}
+.option:disabled {
+  opacity: 1;
+}
+.option.right {
+  border-color: var(--success);
+  color: var(--success);
+}
+.option.miss {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.review p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.review .feedback p {
+  margin-top: 7px;
+}
+fieldset {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 0;
+  padding: 18px;
+}
+legend {
+  font-weight: 720;
+  padding-inline: 8px;
+}
+.fields label {
+  display: grid;
+}
+.fields input {
+  width: 100%;
+}
+.number {
+  min-width: 44px;
+  padding: 8px;
+}
+@media (max-width: 540px) {
+  .steps a {
+    flex-direction: column;
+    font-size: 0.78rem;
+    gap: 4px;
+    padding: 6px 2px;
+  }
+  .lead {
+    font-size: 1.07rem;
+  }
+  .choice {
+    gap: 12px;
+  }
+  .option {
+    padding: 12px;
+  }
+  .flash h2 {
+    font-size: 1.45rem;
+  }
+}

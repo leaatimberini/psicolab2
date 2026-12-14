@@ -1,0 +1,8 @@
+tmp
+public
+docs
+.next
+package-lock.json
+scripts/worker.js
+test-results
+node_modules

@@ -1,6 +1,6 @@
-import { useRef, useState } from "react"
-import { ArrowRight, Check, Delete, Lightbulb, RotateCcw } from "lucide-react"
-import type { ExperienceProps } from "./Experiences"
+import { useRef, useState } from 'react'
+import { ArrowRight, Check, Delete, Lightbulb, RotateCcw } from 'lucide-react'
+import type { ExperienceProps } from './Experiences'
 import {
   code,
   construction,
@@ -12,7 +12,7 @@ import {
   science,
   tasks,
   type Round,
-} from "./labs"
+} from './labs'
 
 type Finish = (success: boolean) => void
 type Action = { finish: Finish }
@@ -27,17 +27,17 @@ function Complexity({ finish }: Action) {
   const progress = bound((focus + support) / 2)
   const next = bound(questions + 5 - progress)
   const values = [
-    ["Dudas", questions, 117, 54],
-    ["Atención", focus, 387, 54],
-    ["Avance", progress, 387, 194],
-    ["Dudas luego", next, 117, 194],
+    ['Dudas', questions, 117, 54],
+    ['Atención', focus, 387, 54],
+    ['Avance', progress, 387, 194],
+    ['Dudas luego', next, 117, 194],
   ] as const
   return (
     <div className="xp-stack">
       <h2>Un circuito de estudio</h2>
       <p>
-        Cambiá el tiempo o la colaboración y observá el efecto en los cuatro
-        nodos. Para ver la retroacción, avanzá una ronda.
+        Cambiá el tiempo o la colaboración y observá el efecto en los cuatro nodos. Para ver la
+        retroacción, avanzá una ronda.
       </p>
       <div className="xp-range">
         <label>
@@ -63,9 +63,7 @@ function Complexity({ finish }: Action) {
       </div>
       <svg
         role="img"
-        aria-label={values
-          .map(([label, value]) => label + " " + value)
-          .join(", ")}
+        aria-label={values.map(([label, value]) => label + ' ' + value).join(', ')}
         viewBox="0 0 504 248"
         className="xp-network"
       >
@@ -79,7 +77,7 @@ function Complexity({ finish }: Action) {
           <path d="M213 54H289L279 44M289 54L279 64M387 99V148L377 138M387 148L397 138M291 194H215L225 184M215 194L225 204M117 149V100L107 110M117 100L127 110" />
         </g>
         {values.map(([label, value, x, y]) => (
-          <g transform={"translate(" + x + " " + y + ")"} key={label}>
+          <g transform={'translate(' + x + ' ' + y + ')'} key={label}>
             <rect
               x="-91"
               y="-42"
@@ -90,32 +88,13 @@ function Complexity({ finish }: Action) {
               stroke="var(--line)"
               strokeWidth="2"
             />
-            <text
-              textAnchor="middle"
-              y="-11"
-              fill="var(--ink)"
-              fontSize="22"
-              fontWeight="600"
-            >
+            <text textAnchor="middle" y="-11" fill="var(--ink)" fontSize="22" fontWeight="600">
               {label}
             </text>
-            <text
-              textAnchor="middle"
-              y="16"
-              fill="var(--primary)"
-              fontSize="22"
-              fontWeight="700"
-            >
+            <text textAnchor="middle" y="16" fill="var(--primary)" fontSize="22" fontWeight="700">
               {value}/10
             </text>
-            <rect
-              x="-60"
-              y="25"
-              width="120"
-              height="6"
-              rx="3"
-              fill="var(--line)"
-            />
+            <rect x="-60" y="25" width="120" height="6" rx="3" fill="var(--line)" />
             <rect
               x="-60"
               y="25"
@@ -123,20 +102,15 @@ function Complexity({ finish }: Action) {
               height="6"
               rx="3"
               fill="var(--primary)"
-              style={{ transition: "width .3s" }}
+              style={{ transition: 'width .3s' }}
             />
           </g>
         ))}
       </svg>
       <div aria-live="polite" className="xp-answer">
-        <strong>Ronda {cycles + 1}. </strong>Con {time} de tiempo y {questions}{" "}
-        de dudas, quedan {focus} de atención. Con la colaboración, el avance
-        llega a {progress}. Las dudas{" "}
-        {next === questions
-          ? "se mantienen en "
-          : next < questions
-            ? "bajan a "
-            : "suben a "}
+        <strong>Ronda {cycles + 1}. </strong>Con {time} de tiempo y {questions} de dudas, quedan{' '}
+        {focus} de atención. Con la colaboración, el avance llega a {progress}. Las dudas{' '}
+        {next === questions ? 'se mantienen en ' : next < questions ? 'bajan a ' : 'suben a '}
         {next}. Al avanzar, vuelven al inicio de la red.
       </div>
       <div className="xp-row">
@@ -160,7 +134,7 @@ function Complexity({ finish }: Action) {
 }
 
 function Ensemble({ finish }: Action) {
-  const instruments = ["Bajo", "Piano", "Batería"]
+  const instruments = ['Bajo', 'Piano', 'Batería']
   const [selected, setSelected] = useState([0])
   const [synced, setSynced] = useState(false)
   const beats = [
@@ -173,8 +147,8 @@ function Ensemble({ finish }: Action) {
     <div className="xp-stack">
       <h2>Una partitura en común</h2>
       <p>
-        Sumá los tres instrumentos. Cada marca representa una entrada en la
-        partitura visual. Después probá coordinarlos.
+        Sumá los tres instrumentos. Cada marca representa una entrada en la partitura visual.
+        Después probá coordinarlos.
       </p>
       <div className="xp-options">
         {instruments.map((name, i) => (
@@ -182,15 +156,11 @@ function Ensemble({ finish }: Action) {
             key={name}
             aria-pressed={selected.includes(i)}
             onClick={() => {
-              setSelected(
-                selected.includes(i)
-                  ? selected.filter((v) => v !== i)
-                  : [...selected, i],
-              )
+              setSelected(selected.includes(i) ? selected.filter((v) => v !== i) : [...selected, i])
               setSynced(false)
             }}
           >
-            {selected.includes(i) ? "Quitar " : "Sumar "}
+            {selected.includes(i) ? 'Quitar ' : 'Sumar '}
             {name}
           </button>
         ))}
@@ -202,13 +172,9 @@ function Ensemble({ finish }: Action) {
             {Array.from({ length: 8 }, (_, k) => (
               <span
                 key={k}
-                className={
-                  selected.includes(i) && beats[i].includes(k) ? "xp-beat" : ""
-                }
+                className={selected.includes(i) && beats[i].includes(k) ? 'xp-beat' : ''}
                 style={{
-                  transform: synced
-                    ? "none"
-                    : "translateX(" + (i - 1) * 24 + "%)",
+                  transform: synced ? 'none' : 'translateX(' + (i - 1) * 24 + '%)',
                 }}
               />
             ))}
@@ -217,20 +183,16 @@ function Ensemble({ finish }: Action) {
       </div>
       <p aria-live="polite" className="xp-answer">
         {selected.length === 0
-          ? "La partitura está vacía. Elegí un instrumento."
+          ? 'La partitura está vacía. Elegí un instrumento.'
           : selected.length === 1
-            ? "Hay una línea individual. Todavía no se escucha en relación con otras."
+            ? 'Hay una línea individual. Todavía no se escucha en relación con otras.'
             : synced
-              ? "Las entradas coinciden en los tiempos 1 y 5. Aparece un patrón conjunto que ninguna parte produce sola. A la vez, cada integrante debe respetar el pulso y pierde libertad para entrar cuando quiera."
-              : "Conviven varias líneas con entradas desfasadas. Reunir piezas todavía no alcanza para lograr un pulso común."}
+              ? 'Las entradas coinciden en los tiempos 1 y 5. Aparece un patrón conjunto que ninguna parte produce sola. A la vez, cada integrante debe respetar el pulso y pierde libertad para entrar cuando quiera.'
+              : 'Conviven varias líneas con entradas desfasadas. Reunir piezas todavía no alcanza para lograr un pulso común.'}
       </p>
       <div className="xp-row">
-        <button
-          className="btn secondary"
-          disabled={!full}
-          onClick={() => setSynced(!synced)}
-        >
-          {synced ? "Descoordinar" : "Coordinar el pulso"}
+        <button className="btn secondary" disabled={!full} onClick={() => setSynced(!synced)}>
+          {synced ? 'Descoordinar' : 'Coordinar el pulso'}
         </button>
         {synced && (
           <button className="btn" onClick={() => finish(true)}>
@@ -250,17 +212,14 @@ function Journey({ id, finish }: { id: number } & Action) {
   const current = series[round]
   const choice = choices[round]
   const last = round === series.length - 1
-  const graded = "answer" in current
+  const graded = 'answer' in current
   const heading = useRef<HTMLHeadingElement>(null)
   const selected = choice !== undefined
   return (
     <div className="xp-stack">
       <div className="xp-row">
         {series.map((item, i) => (
-          <span
-            key={i}
-            className={"xp-chip" + (round === i ? " xp-current" : "")}
-          >
+          <span key={i} className={'xp-chip' + (round === i ? ' xp-current' : '')}>
             {i + 1}. {item.stage}
           </span>
         ))}
@@ -287,9 +246,9 @@ function Journey({ id, finish }: { id: number } & Action) {
             <strong>
               {graded
                 ? choice === current.answer
-                  ? "Bien observado. "
-                  : "Revisá este paso. "
-                : "Consecuencia. "}
+                  ? 'Bien observado. '
+                  : 'Revisá este paso. '
+                : 'Consecuencia. '}
             </strong>
             {current.feedback[choice]}
           </p>
@@ -301,19 +260,14 @@ function Journey({ id, finish }: { id: number } & Action) {
           disabled={!selected}
           onClick={() => {
             if (last)
-              finish(
-                series.every(
-                  (item, i) =>
-                    !("answer" in item) || choices[i] === item.answer,
-                ),
-              )
+              finish(series.every((item, i) => !('answer' in item) || choices[i] === item.answer))
             else {
               setRound(round + 1)
               requestAnimationFrame(() => heading.current?.focus())
             }
           }}
         >
-          {last ? "Ver conclusión" : "Continuar"}
+          {last ? 'Ver conclusión' : 'Continuar'}
           <ArrowRight size={17} />
         </button>
       </div>
@@ -328,25 +282,21 @@ function Room({ finish }: Action) {
   const [meaning, setMeaning] = useState(-1)
   const input = inputs[round]
   const matched = input?.every((x, i) => symbols[i] === (x + 1) % 4)
-  const names = ["rombo", "círculo", "triángulo", "cuadrado"]
+  const names = ['rombo', 'círculo', 'triángulo', 'cuadrado']
   if (!input)
     return (
       <div className="xp-stack">
         <h2>Pasaste los tres mensajes</h2>
         <p>
-          Ahora alguien dice que el último mensaje era una invitación a
-          estudiar. ¿Qué evidencia aporta tu desempeño sobre ese significado?
+          Ahora alguien dice que el último mensaje era una invitación a estudiar. ¿Qué evidencia
+          aporta tu desempeño sobre ese significado?
         </p>
         <div className="xp-options">
           {[
-            "El código demuestra que entendí la invitación.",
-            "No puedo saber qué decía sólo por haber seguido la regla.",
+            'El código demuestra que entendí la invitación.',
+            'No puedo saber qué decía sólo por haber seguido la regla.',
           ].map((option, i) => (
-            <button
-              key={i}
-              aria-pressed={meaning === i}
-              onClick={() => setMeaning(i)}
-            >
+            <button key={i} aria-pressed={meaning === i} onClick={() => setMeaning(i)}>
               {option}
             </button>
           ))}
@@ -354,8 +304,8 @@ function Room({ finish }: Action) {
         {meaning >= 0 && (
           <>
             <p className="xp-answer" role="status">
-              {meaning === 1 ? "Exacto. " : "Revisá la diferencia. "}El manual
-              te permitía responder sin interpretar el contenido.
+              {meaning === 1 ? 'Exacto. ' : 'Revisá la diferencia. '}El manual te permitía responder
+              sin interpretar el contenido.
             </p>
             <button className="btn" onClick={() => finish(meaning === 1)}>
               Ver conclusión
@@ -367,16 +317,14 @@ function Room({ finish }: Action) {
   return (
     <div className="xp-stack">
       <h2>Mensaje {round + 1} de 3</h2>
-      <p>
-        Aplicá una sola sustitución a cada símbolo de entrada. Respetá el orden.
-      </p>
+      <p>Aplicá una sola sustitución a cada símbolo de entrada. Respetá el orden.</p>
       <div className="xp-row">
         {code.map((symbol, i) => (
           <span
             key={i}
             className="xp-chip xp-code"
             role="img"
-            aria-label={names[i] + " cambia a " + names[(i + 1) % 4]}
+            aria-label={names[i] + ' cambia a ' + names[(i + 1) % 4]}
           >
             {symbol} → {code[(i + 1) % 4]}
           </span>
@@ -384,20 +332,18 @@ function Room({ finish }: Action) {
       </div>
       <div className="xp-messages">
         <p>
-          Entrada{" "}
-          <strong role="img" aria-label={input.map((i) => names[i]).join(", ")}>
-            {input.map((i) => code[i]).join(" ")}
+          Entrada{' '}
+          <strong role="img" aria-label={input.map((i) => names[i]).join(', ')}>
+            {input.map((i) => code[i]).join(' ')}
           </strong>
         </p>
         <p>
-          Salida{" "}
+          Salida{' '}
           <strong
             role="img"
-            aria-label={input
-              .map((_, i) => names[symbols[i]] ?? "vacío")
-              .join(", ")}
+            aria-label={input.map((_, i) => names[symbols[i]] ?? 'vacío').join(', ')}
           >
-            {input.map((_, i) => code[symbols[i]] ?? "·").join(" ")}
+            {input.map((_, i) => code[symbols[i]] ?? '·').join(' ')}
           </strong>
         </p>
       </div>
@@ -406,7 +352,7 @@ function Room({ finish }: Action) {
           <button
             className="btn secondary xp-code"
             key={i}
-            aria-label={"Agregar " + names[i]}
+            aria-label={'Agregar ' + names[i]}
             disabled={symbols.length === input.length}
             onClick={() => setSymbols([...symbols, i])}
           >
@@ -428,10 +374,10 @@ function Room({ finish }: Action) {
         {submitted && (
           <p className="xp-answer">
             {matched
-              ? "Respuesta correcta según el manual."
-              : "Revisá la posición " +
+              ? 'Respuesta correcta según el manual.'
+              : 'Revisá la posición ' +
                 (input.findIndex((x, i) => symbols[i] !== (x + 1) % 4) + 1) +
-                ". Borrá desde el final y probá de nuevo."}
+                '. Borrá desde el final y probá de nuevo.'}
           </p>
         )}
       </div>
@@ -446,20 +392,17 @@ function Room({ finish }: Action) {
           } else setSubmitted(true)
         }}
       >
-        {submitted && matched ? "Continuar" : "Comprobar"}
+        {submitted && matched ? 'Continuar' : 'Comprobar'}
       </button>
     </div>
   )
 }
 
-function Support({
-  finish,
-  complete,
-}: Action & Pick<ExperienceProps, "complete">) {
+function Support({ finish, complete }: Action & Pick<ExperienceProps, 'complete'>) {
   const [record, setRecord] = useState<number[]>([])
-  const [input, setInput] = useState("")
+  const [input, setInput] = useState('')
   const [help, setHelp] = useState(0)
-  const [state, setState] = useState<"start" | "review" | "solved">("start")
+  const [state, setState] = useState<'start' | 'review' | 'solved'>('start')
   const i = record.length
   const task = tasks[i]
   if (!task)
@@ -469,9 +412,7 @@ function Support({
         {record.map((h, j) => (
           <p className="xp-answer" key={j}>
             <strong>{tasks[j].problem} </strong>
-            {h
-              ? "Con ayuda · " + h + (h === 1 ? " pista" : " pistas")
-              : "De forma independiente"}
+            {h ? 'Con ayuda · ' + h + (h === 1 ? ' pista' : ' pistas') : 'De forma independiente'}
           </p>
         ))}
         <p>¿Qué parte de la ayuda podrías darte vos en otra serie?</p>
@@ -488,8 +429,7 @@ function Support({
       <h2>{task.problem}</h2>
       <p>{task.question}</p>
       <p className="xp-muted">
-        Intentá primero sin ayuda. Si pedís una pista, la resolución se
-        registrará como asistida.
+        Intentá primero sin ayuda. Si pedís una pista, la resolución se registrará como asistida.
       </p>
       {task.hints.slice(0, help).map((hint, j) => (
         <p className="xp-answer" key={j}>
@@ -497,19 +437,15 @@ function Support({
           {hint}
         </p>
       ))}
-      {state !== "solved" && (
+      {state !== 'solved' && (
         <form
           className="xp-stack"
           onSubmit={(e) => {
             e.preventDefault()
             if (+input === task.answer) {
-              setState("solved")
-              complete(
-                "zdp-" + (i + 1) + "-" + (help ? "asistida" : "independiente"),
-                7,
-                true,
-              )
-            } else setState("review")
+              setState('solved')
+              complete('zdp-' + (i + 1) + '-' + (help ? 'asistida' : 'independiente'), 7, true)
+            } else setState('review')
           }}
         >
           <label className="xp-input">
@@ -522,7 +458,7 @@ function Support({
               maxLength={5}
               onChange={(e) => {
                 setInput(e.target.value)
-                setState("start")
+                setState('start')
               }}
             />
           </label>
@@ -536,7 +472,7 @@ function Support({
                 className="btn secondary"
                 onClick={() => {
                   setHelp(help + 1)
-                  setState("start")
+                  setState('start')
                 }}
               >
                 <Lightbulb size={16} /> Pedir pista {help + 1}
@@ -546,32 +482,29 @@ function Support({
         </form>
       )}
       <div aria-live="polite">
-        {state === "review" && (
+        {state === 'review' && (
           <p className="xp-answer">
-            Ese valor no sigue la regla. Revisá los dos últimos términos y probá
-            otra vez.
+            Ese valor no sigue la regla. Revisá los dos últimos términos y probá otra vez.
           </p>
         )}
-        {state === "solved" && (
+        {state === 'solved' && (
           <p className="xp-answer">
-            <strong>¡Lo resolviste {help ? "con ayuda" : "sin ayuda"}! </strong>
+            <strong>¡Lo resolviste {help ? 'con ayuda' : 'sin ayuda'}! </strong>
             {task.reason}
           </p>
         )}
       </div>
-      {state === "solved" && (
+      {state === 'solved' && (
         <button
           className="btn"
           onClick={() => {
             setRecord([...record, help])
-            setState("start")
-            setInput("")
+            setState('start')
+            setInput('')
             setHelp(0)
           }}
         >
-          {i === tasks.length - 1
-            ? "Comparar resoluciones"
-            : "Siguiente desafío"}
+          {i === tasks.length - 1 ? 'Comparar resoluciones' : 'Siguiente desafío'}
         </button>
       )}
     </div>
@@ -591,14 +524,14 @@ function Comparison({ finish }: Action) {
     <div className="xp-stack">
       <div className="xp-row">
         <button
-          className={"btn" + (quiz ? " secondary" : "")}
+          className={'btn' + (quiz ? ' secondary' : '')}
           aria-pressed={!quiz}
           onClick={() => setQuiz(false)}
         >
           Explorar cuadro
         </button>
         <button
-          className={"btn" + (quiz ? "" : " secondary")}
+          className={'btn' + (quiz ? '' : ' secondary')}
           aria-pressed={quiz}
           onClick={() => setQuiz(true)}
         >
@@ -606,8 +539,8 @@ function Comparison({ finish }: Action) {
         </button>
       </div>
       <p className="xp-muted">
-        El mecanicismo reúne asociacionismo y procesamiento de información. El
-        organicismo reúne estructuralismo y constructivismo en este esquema.
+        El mecanicismo reúne asociacionismo y procesamiento de información. El organicismo reúne
+        estructuralismo y constructivismo en este esquema.
       </p>
       {!quiz ? (
         <div className="xp-table">
@@ -617,11 +550,7 @@ function Comparison({ finish }: Action) {
             <strong>Organicismo</strong>
           </div>
           {dimensions.map(([axis, mech, org], i) => (
-            <button
-              key={axis}
-              aria-pressed={row === i}
-              onClick={() => setRow(i)}
-            >
+            <button key={axis} aria-pressed={row === i} onClick={() => setRow(i)}>
               <strong>{axis}</strong>
               <span>{mech}</span>
               <span>{org}</span>
@@ -632,21 +561,16 @@ function Comparison({ finish }: Action) {
         <>
           <div className="xp-options">
             {dimensions.map(([axis], i) => (
-              <button
-                key={axis}
-                aria-pressed={row === i}
-                onClick={() => setRow(i)}
-              >
-                {answers[i] !== undefined ? "✓ " : ""}
+              <button key={axis} aria-pressed={row === i} onClick={() => setRow(i)}>
+                {answers[i] !== undefined ? '✓ ' : ''}
                 {axis}
               </button>
             ))}
           </div>
           <h2>{current[0]}</h2>
           <p>
-            ¿Qué característica corresponde al{" "}
-            <strong>{side === 1 ? "mecanicismo" : "organicismo"}</strong> en
-            esta dimensión?
+            ¿Qué característica corresponde al{' '}
+            <strong>{side === 1 ? 'mecanicismo' : 'organicismo'}</strong> en esta dimensión?
           </p>
           <div className="xp-options">
             {(row % 3 === 0 ? [1, 2] : [2, 1]).map((col) => (
@@ -667,16 +591,11 @@ function Comparison({ finish }: Action) {
             <strong>
               {quiz
                 ? selected === side
-                  ? "Acierto. "
-                  : "Revisá la comparación. "
-                : current[0] + ". "}
+                  ? 'Acierto. '
+                  : 'Revisá la comparación. '
+                : current[0] + '. '}
             </strong>
-            {quiz &&
-              "Mecanicismo · " +
-                current[1] +
-                ". Organicismo · " +
-                current[2] +
-                ". "}
+            {quiz && 'Mecanicismo · ' + current[1] + '. Organicismo · ' + current[2] + '. '}
             {current[3]}
           </p>
         )}
@@ -686,9 +605,7 @@ function Comparison({ finish }: Action) {
           <button
             className="btn secondary"
             disabled={!tried}
-            onClick={() =>
-              setRow(dimensions.findIndex((_, i) => answers[i] === undefined))
-            }
+            onClick={() => setRow(dimensions.findIndex((_, i) => answers[i] === undefined))}
           >
             Pendientes · {6 - Object.keys(answers).length}
           </button>
@@ -697,10 +614,7 @@ function Comparison({ finish }: Action) {
           className="btn"
           disabled={quiz && !all}
           onClick={() =>
-            finish(
-              !quiz ||
-                [2, 1, 1, 2, 1, 2].every((side, i) => answers[i] === side),
-            )
+            finish(!quiz || [2, 1, 1, 2, 1, 2].every((side, i) => answers[i] === side))
           }
         >
           Ver conclusión
@@ -718,11 +632,11 @@ export function Simulation({ index, go, complete }: Required<ExperienceProps>) {
   function focus() {
     requestAnimationFrame(() => {
       container.current?.focus({ preventScroll: true })
-      container.current?.scrollIntoView({ block: "nearest" })
+      container.current?.scrollIntoView({ block: 'nearest' })
     })
   }
   function finish(success: boolean) {
-    complete("laboratorio-" + index, lab.module, success)
+    complete('laboratorio-' + index, lab.module, success)
     setFinished(true)
     focus()
   }
@@ -731,12 +645,7 @@ export function Simulation({ index, go, complete }: Required<ExperienceProps>) {
       <span className="eyebrow">Demostración educativa · {lab.author}</span>
       <h1>{lab.title}</h1>
       <p className="xp-muted">{lab.intro}</p>
-      <section
-        ref={container}
-        tabIndex={-1}
-        aria-label={lab.title}
-        className="panel xp-lab"
-      >
+      <section ref={container} tabIndex={-1} aria-label={lab.title} className="panel xp-lab">
         {finished ? (
           <div className="xp-stack">
             <span className="eyebrow">
@@ -745,22 +654,15 @@ export function Simulation({ index, go, complete }: Required<ExperienceProps>) {
             <h2>¿Qué observaste?</h2>
             <p>{lab.closing}</p>
             <p className="xp-answer">
-              Para practicar, explicá con tus palabras qué representa la
-              experiencia. Buscá un ejemplo nuevo y una diferencia con este
-              caso.
+              Para practicar, explicá con tus palabras qué representa la experiencia. Buscá un
+              ejemplo nuevo y una diferencia con este caso.
             </p>
             <div className="xp-row">
-              <button
-                className="btn"
-                onClick={() => go("estudiar/" + lab.module)}
-              >
+              <button className="btn" onClick={() => go('estudiar/' + lab.module)}>
                 Ir al módulo {lab.module}
                 <ArrowRight size={16} />
               </button>
-              <button
-                className="btn secondary"
-                onClick={() => go("laboratorio")}
-              >
+              <button className="btn secondary" onClick={() => go('laboratorio')}>
                 Otras experiencias
               </button>
             </div>

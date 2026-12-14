@@ -1,0 +1,49 @@
+.personal-plan {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+}
+.personal-picks {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr));
+}
+.personal-picks button {
+  padding-inline: 10px;
+}
+.personal-settings input:not([type='checkbox']),
+.personal-plan input {
+  width: 100%;
+  min-width: 0;
+}
+.personal-settings label,
+.personal-plan label {
+  min-height: 44px;
+}
+.personal-settings [type='range'],
+.personal-plan [type='range'] {
+  min-height: 32px;
+  margin: 0;
+}
+.personal-settings button.personal-reset {
+  color: var(--danger);
+  align-self: flex-start;
+  min-height: 44px;
+}
+@media (max-width: 730px) {
+  .personal-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .personal-picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media print {
+  .personal-plan {
+    display: block;
+  }
+  .personal-plan details:not([open]) > *:not(summary) {
+    display: block;
+  }
+  .personal-plan details::details-content {
+    content-visibility: visible;
+  }
+}

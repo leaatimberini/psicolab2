@@ -907,8 +907,7 @@ export const refsLast: Source[] = [
   },
   {
     module: 5,
-    title:
-      'R. K. Thomas · Vladimir Mikhailovich Bekhterev, Encyclopedia of Psychology',
+    title: 'R. K. Thomas · Vladimir Mikhailovich Bekhterev, Encyclopedia of Psychology',
     url: 'https://psychology.uga.edu/sites/default/files/inline-files/Bekhterev_0.pdf',
     note: 'Para distinguir los ejemplos clásicos del enfoque objetivo, Thomas contrasta el condicionamiento motor de Bechterev y sus colaboradores con el condicionamiento de la respuesta salival estudiado por Pavlov.',
   },
@@ -950,8 +949,7 @@ export const refsLast: Source[] = [
   },
   {
     module: 7,
-    title:
-      'Universidad Nacional de Quilmes · Lectura y escritura en la escuela',
+    title: 'Universidad Nacional de Quilmes · Lectura y escritura en la escuela',
     url: 'https://socialesyvirtuales.unq.edu.ar/archivo-4/s-y-v-nro-8-sumario/articulos/lectura-y-escritura-en-la-escuela/',
     note: 'La distinción entre funciones superiores rudimentarias y avanzadas orienta la comparación entre apropiación cotidiana del habla y aprendizaje sistemático de la escritura. Se conserva la clasificación del apunte sin atribuir su creación a Wertsch.',
   },

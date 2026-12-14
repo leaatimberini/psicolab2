@@ -1,6 +1,6 @@
-"use client"
+'use client'
 
-import { useRef, useState } from "react"
+import { useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,15 +20,15 @@ import {
   Sparkles,
   Telescope,
   Waypoints,
-} from "lucide-react"
-import { Illustration } from "./Illustration"
-import { Simulation } from "./Simulation"
-import { labs } from "./labs"
-import { names, stories } from "./stories"
-import "./interactive.css"
+} from 'lucide-react'
+import { Illustration } from './Illustration'
+import { Simulation } from './Simulation'
+import { labs } from './labs'
+import { names, stories } from './stories'
+import './interactive.css'
 
 export type ExperienceProps = {
-  kind: "historias" | "laboratorio"
+  kind: 'historias' | 'laboratorio'
   index?: number
   go: (path: string) => void
   complete: (id: string, module: number, correct: boolean) => void
@@ -47,17 +47,15 @@ const icons = [
 ]
 
 function Catalog({ kind, go }: ExperienceProps) {
-  const reading = kind === "historias"
+  const reading = kind === 'historias'
   return (
     <>
-      <p className="eyebrow">
-        {reading ? "La Psicología en acción" : "PsicoLab"}
-      </p>
-      <h1>{reading ? "PsicoHistorias" : "Experimentá las teorías"}</h1>
+      <p className="eyebrow">{reading ? 'La Psicología en acción' : 'PsicoLab'}</p>
+      <h1>{reading ? 'PsicoHistorias' : 'Experimentá las teorías'}</h1>
       <p className="xp-muted">
         {reading
-          ? "Seis historias de ficción para pensar como estudiante de Psicología. Leé a tu ritmo y decidí con los personajes."
-          : "Explorá modelos didácticos. Estas experiencias no son pruebas científicas ni instrumentos de diagnóstico."}
+          ? 'Seis historias de ficción para pensar como estudiante de Psicología. Leé a tu ritmo y decidí con los personajes.'
+          : 'Explorá modelos didácticos. Estas experiencias no son pruebas científicas ni instrumentos de diagnóstico.'}
       </p>
       <div className="xp-grid">
         {reading
@@ -65,7 +63,7 @@ function Catalog({ kind, go }: ExperienceProps) {
               <button
                 key={story.title}
                 className="xp-card"
-                onClick={() => go("historias/" + (i + 1))}
+                onClick={() => go('historias/' + (i + 1))}
               >
                 <Illustration story={story} number={i + 1} step={0} />
                 <span className="xp-card-body">
@@ -90,7 +88,7 @@ function Catalog({ kind, go }: ExperienceProps) {
                 <button
                   className="xp-card"
                   key={lab.title}
-                  onClick={() => go("laboratorio/" + (i + 1))}
+                  onClick={() => go('laboratorio/' + (i + 1))}
                 >
                   <span className="xp-card-body">
                     <span className="xp-meta">
@@ -98,8 +96,7 @@ function Catalog({ kind, go }: ExperienceProps) {
                         <Icon size={24} />
                       </span>
                       <span>
-                        <Clock3 size={15} /> {i === 6 || i === 8 ? "6" : "3"}{" "}
-                        min
+                        <Clock3 size={15} /> {i === 6 || i === 8 ? '6' : '3'} min
                       </span>
                     </span>
                     <strong>{lab.title}</strong>
@@ -134,11 +131,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
   function move(next: number) {
     if (next === count && !recorded) {
       const quiz = story.scenes[count - 1].decision
-      complete(
-        "historia-" + index,
-        story.module,
-        choices[count - 1] === quiz?.answer,
-      )
+      complete('historia-' + index, story.module, choices[count - 1] === quiz?.answer)
       setRecorded(true)
     }
     if (next === 0 && finished) {
@@ -148,20 +141,16 @@ function Comic({ index, go, complete }: RequiredExperience) {
     setStep(next)
     requestAnimationFrame(() => {
       focus.current?.focus({ preventScroll: true })
-      focus.current?.scrollIntoView({ block: "nearest" })
+      focus.current?.scrollIntoView({ block: 'nearest' })
     })
   }
   return (
-    <div className={still ? "xp-still" : ""}>
+    <div className={still ? 'xp-still' : ''}>
       <div className="xp-heading">
         <span className="eyebrow">Ficción educativa · Historia {index}</span>
         <label className="xp-checkbox">
-          <input
-            type="checkbox"
-            checked={still}
-            onChange={(e) => setStill(e.target.checked)}
-          />{" "}
-          Sin animaciones
+          <input type="checkbox" checked={still} onChange={(e) => setStill(e.target.checked)} /> Sin
+          animaciones
         </label>
       </div>
       <h1>{story.title}</h1>
@@ -170,15 +159,10 @@ function Comic({ index, go, complete }: RequiredExperience) {
       </p>
       <div className="xp-bar" aria-hidden="true">
         {story.scenes.map((_, i) => (
-          <span key={i} className={i <= step ? "xp-active" : ""} />
+          <span key={i} className={i <= step ? 'xp-active' : ''} />
         ))}
       </div>
-      <div
-        ref={focus}
-        tabIndex={-1}
-        aria-label={finished ? "Cierre" : scene.label}
-        role="group"
-      >
+      <div ref={focus} tabIndex={-1} aria-label={finished ? 'Cierre' : scene.label} role="group">
         {finished ? (
           <section className="panel xp-stack">
             <span className="eyebrow">
@@ -196,22 +180,14 @@ function Comic({ index, go, complete }: RequiredExperience) {
             <h3>Pregunta de parcial</h3>
             <p>{story.exam}</p>
             <details>
-              <summary>
-                Compará tu explicación con una respuesta posible
-              </summary>
+              <summary>Compará tu explicación con una respuesta posible</summary>
               <p>{story.model}</p>
             </details>
             <div className="xp-row">
-              <button
-                className="btn"
-                onClick={() => go("laboratorio/" + story.lab)}
-              >
+              <button className="btn" onClick={() => go('laboratorio/' + story.lab)}>
                 <FlaskConical size={17} /> Probar en el laboratorio
               </button>
-              <button
-                className="btn secondary"
-                onClick={() => go("estudiar/" + story.module)}
-              >
+              <button className="btn secondary" onClick={() => go('estudiar/' + story.module)}>
                 <BookOpen size={17} /> Ir al módulo {story.module}
               </button>
             </div>
@@ -225,7 +201,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
               </span>
               <h2>{scene.label}</h2>
               {scene.dialogue.map(([person, words], i) => (
-                <p className={"xp-line xp-person-" + person} key={i}>
+                <p className={'xp-line xp-person-' + person} key={i}>
                   <strong>{names[person]}</strong> {words}
                 </p>
               ))}
@@ -248,9 +224,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
                   {selected !== undefined && (
                     <p className="xp-answer">
                       <strong>
-                        {selected === decision.answer
-                          ? "Bien pensado. "
-                          : "Revisá tu elección. "}
+                        {selected === decision.answer ? 'Bien pensado. ' : 'Revisá tu elección. '}
                       </strong>
                       {decision.feedback[selected]}
                     </p>
@@ -262,11 +236,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
         )}
       </div>
       <div className="xp-nav">
-        <button
-          className="btn secondary"
-          disabled={step === 0}
-          onClick={() => move(step - 1)}
-        >
+        <button className="btn secondary" disabled={step === 0} onClick={() => move(step - 1)}>
           <ArrowLeft size={16} /> Atrás
         </button>
         <button
@@ -274,11 +244,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
           disabled={!!decision && selected === undefined}
           onClick={() => move(finished ? 0 : step + 1)}
         >
-          {finished
-            ? "Volver a leer"
-            : step === count - 1
-              ? "Ver cierre"
-              : "Siguiente"}{" "}
+          {finished ? 'Volver a leer' : step === count - 1 ? 'Ver cierre' : 'Siguiente'}{' '}
           {step === count - 1 ? <Check size={17} /> : <ArrowRight size={17} />}
         </button>
       </div>
@@ -306,11 +272,9 @@ function Comic({ index, go, complete }: RequiredExperience) {
                 <ul>
                   {s.decision.choices.map((choice, j) => (
                     <li key={choice}>
-                      {choice}{" "}
+                      {choice}{' '}
                       <strong>
-                        {j === s.decision?.answer
-                          ? "Respuesta correcta. "
-                          : "Para revisar. "}
+                        {j === s.decision?.answer ? 'Respuesta correcta. ' : 'Para revisar. '}
                       </strong>
                       {s.decision?.feedback[j]}
                     </li>
@@ -323,7 +287,7 @@ function Comic({ index, go, complete }: RequiredExperience) {
         <section className="xp-stack">
           <h3>Cierre · {story.author}</h3>
           <p>{story.theory}</p>
-          <p>{story.concepts.join(" · ")}</p>
+          <p>{story.concepts.join(' · ')}</p>
           <strong>{story.exam}</strong>
           <p>{story.model}</p>
         </section>
@@ -338,7 +302,7 @@ export default function Experiences(props: ExperienceProps) {
     !index ||
     !Number.isInteger(index) ||
     index < 1 ||
-    index > (kind === "historias" ? stories : labs).length
+    index > (kind === 'historias' ? stories : labs).length
   ) {
     return (
       <div className="xp-view">
@@ -349,10 +313,9 @@ export default function Experiences(props: ExperienceProps) {
   return (
     <div className="xp-view xp-reader" key={kind + index}>
       <button className="xp-back" onClick={() => go(kind)}>
-        <ArrowLeft size={18} />{" "}
-        {kind === "historias" ? "PsicoHistorias" : "Laboratorio"}
+        <ArrowLeft size={18} /> {kind === 'historias' ? 'PsicoHistorias' : 'Laboratorio'}
       </button>
-      {kind === "historias" ? (
+      {kind === 'historias' ? (
         <Comic {...props} index={index} />
       ) : (
         <Simulation {...props} index={index} />
