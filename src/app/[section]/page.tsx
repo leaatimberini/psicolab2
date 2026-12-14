@@ -1,15 +1,6 @@
 import Shell from '@/components/Shell'
 import { notFound } from 'next/navigation'
-const pages = [
-  'estudiar',
-  'practicar',
-  'examenes',
-  'historias',
-  'laboratorio',
-  'biblioteca',
-  'tutor',
-  'mapa',
-]
+import pages from '@/content/routes.json'
 export const dynamicParams = false
 export function generateStaticParams() {
   return pages.map((section) => ({ section }))

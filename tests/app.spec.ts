@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import sections from '../src/content/routes.json'
 const issues = new WeakMap<Page, string[]>()
 test.beforeEach(async ({ page }) => {
   const errors: string[] = []
@@ -182,9 +183,16 @@ test('primera descarga y recarga sin red', async ({ page, context }) => {
     await visit(page, route)
     await expect(page.locator('main h1').first()).toBeVisible()
   }
-  await page.goto('/estudiar')
-  await expect(page.locator('main h1')).toHaveText('Estudiar')
-  await expect(page.locator('main .notice')).toContainText('Sin conexión')
+  for (const dest of sections) {
+    const response = await page.goto('/' + dest)
+    expect([200, 304]).toContain(response?.status())
+    await expect(page.locator('main .notice')).toContainText('Sin conexión')
+    await expect(page.locator('main h1').first()).toBeVisible()
+    await page.waitForFunction(
+      (r) => JSON.parse(localStorage.getItem('psicolab-v2') || '{}').route === r,
+      dest,
+    )
+  }
   await context.setOffline(false)
 })
 test('accesibilidad y navegación por teclado', async ({ page, browserName }) => {

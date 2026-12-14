@@ -1,5 +1,9 @@
 # Despliegue en Vercel
 
+## Proyecto conectado
+
+[Producción](https://psicolab2.vercel.app/) · [Repositorio](https://github.com/leaatimberini/psicolab2). La integración de Vercel se activó al enviar los cambios a la rama principal. La primera versión completa se comprobó en el dominio público el 14 de diciembre de 2026.
+
 ## Configuración
 
 1. Usá la raíz del repositorio de PsicoLab II. En un proyecto nuevo, elegí **Add New → Project**, importá el repositorio y seleccioná **Next.js**. Para un proyecto ya enlazado, verificá que la rama de producción sea `main`.

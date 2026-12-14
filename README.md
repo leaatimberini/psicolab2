@@ -2,6 +2,8 @@
 
 **Aprendé, comprendé y conectá.** Herramienta independiente para preparar Teorías y Sistemas Psicológicos II. Está pensada para primer año de Psicología. No representa a la UAI ni garantiza una calificación.
 
+[Abrir PsicoLab II](https://psicolab2.vercel.app/) · [Estudiar](https://psicolab2.vercel.app/estudiar) · [Simulacros](https://psicolab2.vercel.app/examenes)
+
 ## Para empezar
 
 Elegí **Empezar a estudiar** para recorrer una ficha con seis niveles o entrá en **Mi parcial** para indicar la fecha y el tiempo disponible. Después de estudiar, intentá recuperar las ideas sin mirar. En **Mi progreso** podés ver qué cuestiones necesitan repaso y por qué.

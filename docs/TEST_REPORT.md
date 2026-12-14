@@ -11,10 +11,12 @@ Pruebas locales del 13 y 14 de diciembre de 2026 en Windows con Node.js 24.14.0 
 | `npm run test` | 11 pruebas aprobadas en Vitest |
 | `npm run coverage:content` | 165 filas de contenido y 916 consignas |
 | `npm run build` | Next.js 16.5.1 compiló la portada y ocho accesos directos. El worker incluyó 48 recursos en la compilación medida |
-| `npm run test:e2e` | 24 pruebas aprobadas, ocho por motor, en 42,1 segundos |
+| `npm run test:e2e` | 24 pruebas aprobadas, ocho por motor, en 45,2 segundos |
 | `npm audit` | 0 vulnerabilidades notificadas en esta ejecución |
 
-Se verificaron lecturas, marcadores, búsqueda con teclado, tarjetas, refuerzo, navegación narrativa, tabla y juegos, reloj y estado de exámenes guardados, entrega y rúbrica, temas visuales, concentración, importación válida e inválida y restablecimiento. Las pruebas de recarga sin conexión partieron de una instalación completa y recorrieron material diferido en cada motor. Se verificó el acceso directo a las ocho secciones y el regreso al inicio. El [informe de componentes](QA_INTERACCIONES.md) detalla los recorridos aislados.
+Se verificaron lecturas, marcadores, búsqueda con teclado, tarjetas, refuerzo, navegación narrativa, tabla y juegos, reloj y estado de exámenes guardados, entrega y rúbrica, temas visuales, concentración, importación válida e inválida y restablecimiento. Las pruebas de recarga sin conexión partieron de una instalación completa y recorrieron material diferido en cada motor. Se verificó el acceso directo a las ocho secciones y el regreso al inicio. En la producción inicial del 14 de diciembre, la portada y las ocho secciones dieron HTTP 200. Se verificaron una lección, un simulacro recuperado sin conexión y una tarjeta en Chromium a 390 píxeles. Se detectó que la estructura interna de Vercel omitía las rutas directas del inventario del worker. Se corrigió con una lista compartida entre las rutas estáticas y el empaquetado, y se volvió a probar la apertura directa de las ocho secciones sin conexión en los tres motores locales.
+
+El [informe de componentes](QA_INTERACCIONES.md) detalla los recorridos aislados.
 
 Los anchos de ventana fueron 320, 360, 375, 390, 414, 430, 768, 820, 1024, 1280, 1440 y 1920 píxeles CSS. Se comprobó el ancho del documento en diez vistas por tamaño en Chromium, Firefox y WebKit. Se inspeccionaron capturas del inicio, la lección, la historieta del señalamiento, el mapa y el tutor. Se ejecutó axe en Chromium en once vistas con reglas WCAG 2 A, AA, 2.1 AA y 2.2 AA, además de controles de teclado en Firefox y WebKit. Los controles automáticos no certifican conformidad integral.
 
